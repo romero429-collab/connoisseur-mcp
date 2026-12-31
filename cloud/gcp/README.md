@@ -14,7 +14,10 @@ This deployment stack packages **Connoisseur AI** (the Gradio concierge host + e
 Open **Google Cloud Shell**, clone this repository, and run:
 
 ```bash
-export PROJECT_ID="your-gcp-project-id"
+git clone https://github.com/romero429-collab/connoisseur-mcp.git
+cd connoisseur-mcp
+
+export PROJECT_ID="$(gcloud config get-value project)"
 export REGION="us-central1"
 
 chmod +x cloud/gcp/deploy.sh
@@ -27,20 +30,29 @@ Or on **Windows PowerShell**:
 .\cloud\gcp\deploy.ps1 -ProjectId "your-gcp-project-id" -Region "us-central1"
 ```
 
+What `deploy.sh` / `deploy.ps1` does automatically:
+1. Enables Cloud Run, Cloud Build, Artifact Registry, and Secret Manager APIs.
+2. Creates the `connoisseur-mcp` Docker repository in Artifact Registry if needed.
+3. Builds and pushes the image remotely via `cloud/gcp/cloudbuild.yaml` (tagging `${BUILD_ID}` and `latest`).
+4. Deploys to Google Cloud Run using your authenticated `gcloud` session (no custom Cloud Build IAM required on fresh projects).
+5. Prints the live `https://*.run.app` URL and verifies HTTP `200` health automatically.
+
 Out of the box (without API keys), Connoisseur AI launches immediately in **Instant Demo Concierge** mode using live MCP stdio tools against your restaurant catalog.
 
 ---
 
 ## 2. Configure Live LLM API Keys via Secret Manager
 
-Never bake API keys into Docker images or commit them to source control. Store provider credentials in **Google Cloud Secret Manager** and bind them at runtime.
+Never bake API keys into Docker images or commit them to source control. Store provider credentials in **Google Cloud Secret Manager** and pass them via `SECRET_BINDINGS` (or `-SecretBindings` in PowerShell).
 
 ### Option A — Anthropic Claude (Recommended)
 
 ```bash
 printf '%s' "sk-ant-your-key" | gcloud secrets create connoisseur-anthropic-key --data-file=-
 
-ANTHROPIC_SECRET="connoisseur-anthropic-key" LLM_PROVIDER="anthropic" ./cloud/gcp/deploy.sh
+LLM_PROVIDER="anthropic" \
+SECRET_BINDINGS="ANTHROPIC_API_KEY=connoisseur-anthropic-key:latest" \
+./cloud/gcp/deploy.sh
 ```
 
 ### Option B — OpenAI or Google Gemini (OpenAI-Compatible Endpoint)
@@ -49,7 +61,9 @@ ANTHROPIC_SECRET="connoisseur-anthropic-key" LLM_PROVIDER="anthropic" ./cloud/gc
 printf '%s' "your-api-key" | gcloud secrets create connoisseur-openai-key --data-file=-
 
 # For OpenAI (gpt-4o-mini):
-OPENAI_SECRET="connoisseur-openai-key" LLM_PROVIDER="openai" ./cloud/gcp/deploy.sh
+LLM_PROVIDER="openai" \
+SECRET_BINDINGS="OPENAI_API_KEY=connoisseur-openai-key:latest" \
+./cloud/gcp/deploy.sh
 
 # For Google Gemini via OpenAI-compatible API:
 gcloud run services update connoisseur-ai \
@@ -100,7 +114,7 @@ Follow the DNS record instructions printed by `gcloud` to enable automatic Googl
 
 ## 5. Cost Optimization (Scale-to-Zero)
 
-The included Cloud Build pipeline and `service.yaml` configure:
+The deployment scripts and `service.yaml` configure:
 
 - `--min-instances=0` — **zero idle compute charges** during off-hours
 - `--max-instances=5` — bounded concurrency cap protecting against traffic spikes

@@ -1,22 +1,21 @@
-# Google Cloud Build pipeline for Connoisseur AI on Cloud Run
+# Google Cloud Build pipeline for Connoisseur AI
+# Builds the production container image and pushes it to Artifact Registry.
+# Cloud Run deployment is executed by the caller (deploy.sh / deploy.ps1) using
+# authenticated user credentials so fresh GCP projects require zero custom Cloud Build IAM.
+#
 # Usage:
-#   gcloud builds submit --config=cloud/gcp/cloudbuild.yaml \
-#     --substitutions=_REGION=us-central1,_REPO=connoisseur-mcp,_SERVICE=connoisseur-ai
+#   gcloud builds submit --config cloud/gcp/cloudbuild.yaml \
+#     --substitutions "_REGION=us-central1,_AR_REPO=connoisseur-mcp,_IMAGE_NAME=connoisseur-ai" .
 
 substitutions:
   _REGION: us-central1
-  _REPO: connoisseur-mcp
-  _SERVICE: connoisseur-ai
-  _ALLOW_UNAUTHENTICATED: "true"
-  _LLM_PROVIDER: auto
-  _ANTHROPIC_SECRET: ""
-  _OPENAI_SECRET: ""
+  _AR_REPO: connoisseur-mcp
+  _IMAGE_NAME: connoisseur-ai
 
 options:
   logging: CLOUD_LOGGING_ONLY
 
 steps:
-  # 1. Build production container image
   - name: gcr.io/cloud-builders/docker
     id: build-image
     args:
@@ -24,59 +23,18 @@ steps:
       - -f
       - cloud/gcp/Dockerfile
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${BUILD_ID}
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:latest
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:latest
       - .
 
-  # 2. Push image tags to Artifact Registry
   - name: gcr.io/cloud-builders/docker
     id: push-image
     args:
       - push
       - --all-tags
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}
-
-  # 3. Deploy to Cloud Run (scale-to-zero, 1 vCPU, 1 GiB RAM, optional Secret Manager bindings)
-  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
-    id: deploy-cloud-run
-    entrypoint: bash
-    args:
-      - -c
-      - |
-        set -euo pipefail
-        ARGS=(
-          run deploy "${_SERVICE}"
-          --image "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}"
-          --region "${_REGION}"
-          --platform managed
-          --port 8080
-          --cpu 1
-          --memory 1Gi
-          --min-instances 0
-          --max-instances 5
-          --concurrency 20
-          --timeout 300
-          --set-env-vars "LLM_PROVIDER=${_LLM_PROVIDER},GRADIO_SERVER_NAME=0.0.0.0"
-        )
-        if [ "${_ALLOW_UNAUTHENTICATED}" = "true" ]; then
-          ARGS+=(--allow-unauthenticated)
-        else
-          ARGS+=(--no-allow-unauthenticated)
-        fi
-        SECRETS=()
-        if [ -n "${_ANTHROPIC_SECRET}" ]; then
-          SECRETS+=("ANTHROPIC_API_KEY=${_ANTHROPIC_SECRET}:latest")
-        fi
-        if [ -n "${_OPENAI_SECRET}" ]; then
-          SECRETS+=("OPENAI_API_KEY=${_OPENAI_SECRET}:latest")
-        fi
-        if [ ${#SECRETS[@]} -gt 0 ]; then
-          IFS=,
-          ARGS+=(--set-secrets "${SECRETS[*]}")
-        fi
-        gcloud "${ARGS[@]}"
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}
 
 images:
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:latest
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${BUILD_ID}
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:latest

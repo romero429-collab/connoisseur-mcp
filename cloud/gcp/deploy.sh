@@ -6,21 +6,27 @@ set -euo pipefail
 
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
 REGION="${REGION:-us-central1}"
-REPO_NAME="${REPO_NAME:-connoisseur-mcp}"
+AR_REPO="${AR_REPO:-connoisseur-mcp}"
+IMAGE_NAME="${IMAGE_NAME:-connoisseur-ai}"
 SERVICE_NAME="${SERVICE_NAME:-connoisseur-ai}"
 LLM_PROVIDER="${LLM_PROVIDER:-auto}"
 ALLOW_UNAUTHENTICATED="${ALLOW_UNAUTHENTICATED:-true}"
-ANTHROPIC_SECRET="${ANTHROPIC_SECRET:-}"
-OPENAI_SECRET="${OPENAI_SECRET:-}"
+SECRET_BINDINGS="${SECRET_BINDINGS:-}"
 
-if [ -z "${PROJECT_ID}" ]; then
-  echo "Error: PROJECT_ID is not set. Run 'gcloud config set project YOUR_PROJECT_ID' or export PROJECT_ID." >&2
+if [ -z "${PROJECT_ID}" ] || [ "${PROJECT_ID}" = "(unset)" ]; then
+  echo "Error: PROJECT_ID is not set." >&2
+  echo "Run 'gcloud config set project YOUR_PROJECT_ID' or export PROJECT_ID=YOUR_PROJECT_ID and retry." >&2
   exit 1
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${SERVICE_NAME}:latest"
+IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:latest"
+
+echo "==> Target GCP Project : ${PROJECT_ID}"
+echo "==> Region / Service   : ${REGION} / ${SERVICE_NAME}"
+echo "==> Container Image    : ${IMAGE_URI}"
+echo ""
 
 echo "==> Enabling required Google Cloud APIs..."
 gcloud services enable \
@@ -30,23 +36,52 @@ gcloud services enable \
   secretmanager.googleapis.com \
   --project "${PROJECT_ID}"
 
-echo "==> Ensuring Artifact Registry repository '${REPO_NAME}' exists in '${REGION}'..."
-if ! gcloud artifacts repositories describe "${REPO_NAME}" --location "${REGION}" --project "${PROJECT_ID}" >/dev/null 2>&1; then
-  gcloud artifacts repositories create "${REPO_NAME}" \
+echo "==> Ensuring Artifact Registry repository '${AR_REPO}' exists in '${REGION}'..."
+if ! gcloud artifacts repositories describe "${AR_REPO}" --location "${REGION}" --project "${PROJECT_ID}" >/dev/null 2>&1; then
+  gcloud artifacts repositories create "${AR_REPO}" \
     --repository-format docker \
     --location "${REGION}" \
     --description "Connoisseur AI container images" \
     --project "${PROJECT_ID}"
 fi
 
-echo "==> Building container remotely via Google Cloud Build (no local Docker required)..."
+echo "==> Building & pushing container remotely via Google Cloud Build..."
 pushd "${REPO_ROOT}" >/dev/null
 gcloud builds submit \
   --project "${PROJECT_ID}" \
   --config cloud/gcp/cloudbuild.yaml \
-  --substitutions "_REGION=${REGION},_REPO=${REPO_NAME},_SERVICE=${SERVICE_NAME},_ALLOW_UNAUTHENTICATED=${ALLOW_UNAUTHENTICATED},_LLM_PROVIDER=${LLM_PROVIDER},_ANTHROPIC_SECRET=${ANTHROPIC_SECRET},_OPENAI_SECRET=${OPENAI_SECRET}" \
+  --substitutions "_REGION=${REGION},_AR_REPO=${AR_REPO},_IMAGE_NAME=${IMAGE_NAME}" \
   .
 popd >/dev/null
+
+echo "==> Deploying '${SERVICE_NAME}' to Google Cloud Run..."
+DEPLOY_ARGS=(
+  run deploy "${SERVICE_NAME}"
+  --project "${PROJECT_ID}"
+  --image "${IMAGE_URI}"
+  --region "${REGION}"
+  --platform managed
+  --port 8080
+  --cpu 1
+  --memory 1Gi
+  --min-instances 0
+  --max-instances 5
+  --concurrency 20
+  --timeout 300
+  --set-env-vars "LLM_PROVIDER=${LLM_PROVIDER},GRADIO_SERVER_NAME=0.0.0.0"
+)
+
+if [ "${ALLOW_UNAUTHENTICATED}" = "true" ]; then
+  DEPLOY_ARGS+=(--allow-unauthenticated)
+else
+  DEPLOY_ARGS+=(--no-allow-unauthenticated)
+fi
+
+if [ -n "${SECRET_BINDINGS}" ]; then
+  DEPLOY_ARGS+=(--set-secrets "${SECRET_BINDINGS}")
+fi
+
+gcloud "${DEPLOY_ARGS[@]}"
 
 SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" \
   --region "${REGION}" \
@@ -59,3 +94,9 @@ echo " Connoisseur AI deployed successfully!"
 echo " Image : ${IMAGE_URI}"
 echo " URL   : ${SERVICE_URL}"
 echo "================================================================="
+
+if [ "${ALLOW_UNAUTHENTICATED}" = "true" ] && [ -n "${SERVICE_URL}" ]; then
+  echo "==> Verifying live endpoint health..."
+  HTTP_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}")"
+  echo "[PASS] Live Cloud Run probe returned HTTP ${HTTP_CODE}: ${SERVICE_URL}"
+fi
