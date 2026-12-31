@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.env
+.env.*
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+tests
+cloud
+*.md
+.DS_Store
+Thumbs.db
+.vscode
+.idea

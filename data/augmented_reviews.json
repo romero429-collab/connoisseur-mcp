@@ -1,0 +1,242 @@
+[
+  {
+    "restaurant_name": "Benu",
+    "rating": 4.9,
+    "critic_summary": "A masterclass in technical restraint and cross-cultural culinary intellect that stands among America's greatest tasting rooms.",
+    "atmosphere_notes": "Hushed, gallery-calm courtyard sanctuary with architectural lighting and whisper-smooth service pacing.",
+    "must_order": [
+      "Thousand-Year-Old Quail Egg in Potage",
+      "Lobster Coral Xiao Long Bao"
+    ],
+    "best_for": [
+      "culinary purists",
+      "milestone anniversaries",
+      "quiet luxury dining"
+    ],
+    "augmented_insights": "Request the curated beverage pairing, which bridges rare grower Champagnes, aged Shaoxing wines, and sake to unlock hidden umami layers.",
+    "diner_highlights": [
+      "Every bite feels distilled to pure essence.",
+      "Zero pretension despite three-Michelin-star precision."
+    ]
+  },
+  {
+    "restaurant_name": "SingleThread",
+    "rating": 4.9,
+    "critic_summary": "The pinnacle of Northern California farm-to-table kaiseki, balancing astonishing visual beauty with deep emotional warmth.",
+    "atmosphere_notes": "Warm cedar, natural stone, glowing ceramics, and rooftop wine-country air create restorative serenity.",
+    "must_order": [
+      "Seasonal Dry Creek Valley Hassun Board",
+      "Donabe Smoked Black Cod"
+    ],
+    "best_for": [
+      "romantic wine-country getaways",
+      "once-in-a-lifetime celebrations",
+      "seasonal tasting enthusiasts"
+    ],
+    "augmented_insights": "Arrive 20 minutes early for a pre-dinner aperitif on the rooftop garden overlooking Healdsburg before the 10-course progression begins.",
+    "diner_highlights": [
+      "The opening moss-lined botanical board took our breath away.",
+      "Hospitality feels genuinely personal from welcome to farewell."
+    ]
+  },
+  {
+    "restaurant_name": "Chez Panisse",
+    "rating": 4.7,
+    "critic_summary": "Still the beating heart of American seasonal cooking—deceptively simple plates elevated by extraordinary ingredient sourcing.",
+    "atmosphere_notes": "Intimate redwood Arts-and-Crafts downstairs dining room contrasted with a lively, sun-warmed upstairs Cafe.",
+    "must_order": [
+      "Nightly Fixed Harvest Menu",
+      "Wood-Fired Calzone"
+    ],
+    "best_for": [
+      "culinary history buffs",
+      "warm conversation",
+      "produce-obsessed diners"
+    ],
+    "augmented_insights": "Downstairs reservations open a month ahead and offer one fixed menu per night; the upstairs Cafe provides flexible a la carte dining with the same farm larder.",
+    "diner_highlights": [
+      "A single ripe peach tasted better than most plated desserts.",
+      "Timeless Berkeley warmth that never chases trends."
+    ]
+  },
+  {
+    "restaurant_name": "Nopa",
+    "rating": 4.7,
+    "critic_summary": "San Francisco's quintessential late-night urban bistro—bold wood-fired flavor paired with electric neighborhood vitality.",
+    "atmosphere_notes": "Soaring brick room, glowing open hearth, packed marble bar, and a buoyant soundtrack until 1 AM.",
+    "must_order": [
+      "Wood-Grilled Organic Pork Chop",
+      "Baked White Beans with Feta"
+    ],
+    "best_for": [
+      "late-night dining",
+      "energetic date nights",
+      "cocktail lovers"
+    ],
+    "augmented_insights": "Walk-ins can often snag seats at the long communal table or bar even when primary dining reservations are full.",
+    "diner_highlights": [
+      "Best pork chop in San Francisco, year after year.",
+      "Unbeatable post-concert dinner energy."
+    ]
+  },
+  {
+    "restaurant_name": "Nepenthe",
+    "rating": 4.6,
+    "critic_summary": "More than a restaurant—an iconic Big Sur cliffside rite of passage where Pacific vistas steal the show alongside comforting California classics.",
+    "atmosphere_notes": "Open-air redwood terrace 800 feet above the surf with a glowing circular fire pit and sweeping sunset horizons.",
+    "must_order": [
+      "The Famous Ambrosia Burger",
+      "Central Coast Pinot Noir Flight"
+    ],
+    "best_for": [
+      "romantic coastal sunsets",
+      "Highway 1 road trips",
+      "scenic terrace lounging"
+    ],
+    "augmented_insights": "Aim to arrive 45 minutes before sunset to claim a railing table on the south terrace; bring a warm layer for the evening coastal breeze.",
+    "diner_highlights": [
+      "Watching fog drift past the cliffs with a glass of pinot is pure magic.",
+      "The Ambrosia sauce lives up to decades of Big Sur legend."
+    ]
+  },
+  {
+    "restaurant_name": "Aubergine",
+    "rating": 4.9,
+    "critic_summary": "A hushed coastal gem on the Monterey Peninsula pairing razor-sharp Michelin artistry with one of California's deepest wine cellars.",
+    "atmosphere_notes": "Twelve candlelit tables inside a storybook Carmel courtyard with ocean air drifting through arched doors.",
+    "must_order": [
+      "Monterey Bay Abalone",
+      "Hokkaido Uni Custard"
+    ],
+    "best_for": [
+      "romantic coastal escapes",
+      "wine collectors",
+      "intimate fine dining"
+    ],
+    "augmented_insights": "Ask the sommelier to pull an older Burgundy or Santa Lucia Highlands bottle from the 2,500-label underground cellar.",
+    "diner_highlights": [
+      "Quietly romantic without ever feeling stuffy.",
+      "Seafood courses taste unmistakably of the Monterey coast."
+    ]
+  },
+  {
+    "restaurant_name": "Bestia",
+    "rating": 4.8,
+    "critic_summary": "Fearlessly seasoned modern Italian in a roaring Arts District warehouse that helped redefine Downtown Los Angeles dining.",
+    "atmosphere_notes": "High-decibel industrial chic with exposed concrete, glowing wood ovens, and electric Friday-night momentum.",
+    "must_order": [
+      "Roasted Marrow Bone with Spinach Gnocchetti",
+      "Cavatelli alla Norcina"
+    ],
+    "best_for": [
+      "group celebrations",
+      "pasta fanatics",
+      "high-energy LA nights"
+    ],
+    "augmented_insights": "Share three pastas and a wood-fired pizza across four guests, and never skip pastry chef Genevieve Gergis's seasonal crostata.",
+    "diner_highlights": [
+      "The bone marrow gnocchetti is unapologetically decadent.",
+      "Incredible buzz from the moment you step through the warehouse doors."
+    ]
+  },
+  {
+    "restaurant_name": "n/naka",
+    "rating": 4.9,
+    "critic_summary": "Deeply poetic modern kaiseki where California produce meets soulful Japanese discipline in an unforgettable thirteen-course arc.",
+    "atmosphere_notes": "Serene, luminous zen sanctuary with soft timber tones, custom ceramics, and hushed, reverent pacing.",
+    "must_order": [
+      "Abalone and Cod Roe Spaghettini",
+      "Seasonal Zukuri Sashimi Progression"
+    ],
+    "best_for": [
+      "intimate romantic dinners",
+      "kaiseki aficionados",
+      "tranquil luxury evenings"
+    ],
+    "augmented_insights": "Reservations release weekly on Sundays at 10 AM Pacific; both the omnivore and vegetarian kaiseki menus receive identical culinary rigor.",
+    "diner_highlights": [
+      "Every course told a cohesive story of the season.",
+      "Chef Niki's warmth radiates through every plate."
+    ]
+  },
+  {
+    "restaurant_name": "Gjelina",
+    "rating": 4.7,
+    "critic_summary": "The blueprint for breezy Venice Beach California dining—charred produce, blistered crusts, and effortless coastal cool.",
+    "atmosphere_notes": "Reclaimed wood interior opening onto a twilight brick courtyard laced with warm bistro lights and ocean air.",
+    "must_order": [
+      "Lamb Sausage Pizza with Confit Tomato",
+      "Wood-Roasted Mushroom Toast"
+    ],
+    "best_for": [
+      "romantic patio dinners",
+      "coastal brunch or dinner",
+      "vegetable-forward sharing"
+    ],
+    "augmented_insights": "Request the back brick patio for the quintessential Venice evening ambiance, and leave room for the butterscotch pot de creme.",
+    "diner_highlights": [
+      "The charred vegetables easily rival the main courses.",
+      "Perfect balance of laid-back beach energy and culinary polish."
+    ]
+  },
+  {
+    "restaurant_name": "The Lark",
+    "rating": 4.8,
+    "critic_summary": "Santa Barbara's Funk Zone centerpiece—playful, ingredient-driven shared plates served with glowing coastal hospitality.",
+    "atmosphere_notes": "Restored 1920s fish market with vintage railway banquettes, warm marquee glow, and a cozy fire-pit patio.",
+    "must_order": [
+      "Crispy Brussels Sprouts with Medjool Dates",
+      "Santa Barbara Sea Urchin Carbonara"
+    ],
+    "best_for": [
+      "romantic coastal dates",
+      "wine-tasting weekends",
+      "lively group sharing"
+    ],
+    "augmented_insights": "Pair dinner with a pre-meal stroll through neighboring Funk Zone tasting rooms and request a patio table near the outdoor hearth.",
+    "diner_highlights": [
+      "The local sea urchin pasta is pure Santa Barbara bliss.",
+      "Vibrant atmosphere that still feels warm and welcoming."
+    ]
+  },
+  {
+    "restaurant_name": "Addison",
+    "rating": 4.9,
+    "critic_summary": "Three-Michelin-star Southern California grandeur—flawless classical discipline infused with sunlit San Diego clarity.",
+    "atmosphere_notes": "Arched limestone galleries, crackling fireplaces, and manicured eucalyptus views set an unmistakable tone of resort luxury.",
+    "must_order": [
+      "Koshihikari Rice with Sesame and Reggiano",
+      "Caviar Tart with Smoked Egg Yolk"
+    ],
+    "best_for": [
+      "grand milestone celebrations",
+      "black-tie-adjacent romance",
+      "haute cuisine connoisseurs"
+    ],
+    "augmented_insights": "Plan for a leisurely three-hour evening; the wine director's California-meets-Burgundy pairings are among the finest in the state.",
+    "diner_highlights": [
+      "The signature sesame rice course is deceptively transcendent.",
+      "Service feels choreographed like a symphony."
+    ]
+  },
+  {
+    "restaurant_name": "The Kitchen",
+    "rating": 4.9,
+    "critic_summary": "California's most exuberant Michelin-starred experience—an interactive culinary theater that turns fine dining into pure joy.",
+    "atmosphere_notes": "Open chef's stage surrounded by warm brick, sparkling copper, and an upbeat, participatory dinner-party vibe.",
+    "must_order": [
+      "Six-Course Interactive Demonstration Menu",
+      "Impromptu Kitchen Counter Tastings"
+    ],
+    "best_for": [
+      "interactive foodies",
+      "celebratory nights out",
+      "playful luxury dining"
+    ],
+    "augmented_insights": "Arrive hungry and ready to mingle during intermissions—chefs gladly hand out bonus tastings and share recipes right at the pass.",
+    "diner_highlights": [
+      "Never laughed so much during a Michelin-starred meal.",
+      "Unforgettable blend of culinary mastery and theatrical hospitality."
+    ]
+  }
+]

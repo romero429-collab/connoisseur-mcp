@@ -1,0 +1,266 @@
+[
+  {
+    "name": "Benu",
+    "city": "San Francisco",
+    "region": "Bay Area",
+    "cuisine": "Contemporary Asian-American Fine Dining",
+    "price_tier": "$$$$",
+    "vibes": [
+      "minimalist",
+      "contemplative",
+      "fine dining",
+      "architectural",
+      "quiet luxury",
+      "milestone"
+    ],
+    "signature_dishes": [
+      "Thousand-Year-Old Quail Egg in Potage",
+      "Lobster Coral Xiao Long Bao",
+      "Shark Fin Soup Reimagined with Dungeness Crab"
+    ],
+    "hours": "Tue-Sat 5:30 PM - 9:00 PM",
+    "description": "Three-Michelin-star SoMa courtyard tasting menu blending Korean, Cantonese, and French precision inside a hushed, minimalist dining room."
+  },
+  {
+    "name": "SingleThread",
+    "city": "Healdsburg",
+    "region": "Napa/Sonoma",
+    "cuisine": "Farm-to-Table Kaiseki",
+    "price_tier": "$$$$",
+    "vibes": [
+      "romantic",
+      "wine country",
+      "serene",
+      "farm-to-table",
+      "intimate",
+      "luxury"
+    ],
+    "signature_dishes": [
+      "Seasonal Dry Creek Valley Hassun Board",
+      "Sonoma Duck Roasted over Madrone",
+      "Donabe Smoked Black Cod"
+    ],
+    "hours": "Wed-Sun 4:30 PM - 9:00 PM",
+    "description": "Three-Michelin-star Sonoma inn and restaurant marrying Japanese omotenashi hospitality with produce from its own 24-acre Dry Creek Valley farm."
+  },
+  {
+    "name": "Chez Panisse",
+    "city": "Berkeley",
+    "region": "East Bay",
+    "cuisine": "California Farm-to-Table",
+    "price_tier": "$$$",
+    "vibes": [
+      "rustic",
+      "warm",
+      "historic",
+      "farm-to-table",
+      "convivial",
+      "craftsman"
+    ],
+    "signature_dishes": [
+      "Nightly Fixed Harvest Tasting Menu",
+      "Wood-Fired Calzone with Sonoma Goat Cheese",
+      "Baked Fig Leaf-Wrapped Halibut"
+    ],
+    "hours": "Tue-Sat 5:00 PM - 9:30 PM",
+    "description": "Alice Waters's iconic Berkeley pioneer celebrating peak-season Bay Area ingredients in a redwood-shingled Arts-and-Crafts dining room and lively upstairs cafe."
+  },
+  {
+    "name": "Nopa",
+    "city": "San Francisco",
+    "region": "Bay Area",
+    "cuisine": "Urban California Bistro",
+    "price_tier": "$$$",
+    "vibes": [
+      "energetic",
+      "late-night",
+      "urban",
+      "dimly lit",
+      "buzzing",
+      "neighborhood"
+    ],
+    "signature_dishes": [
+      "Wood-Grilled Organic Pork Chop",
+      "Custard French Toast (Brunch)",
+      "Baked White Beans with Feta and Oregano"
+    ],
+    "hours": "Daily 5:00 PM - 1:00 AM",
+    "description": "High-energy Alamo Square neighborhood institution serving soulful wood-fired organic California cooking and craft cocktails late into the night."
+  },
+  {
+    "name": "Nepenthe",
+    "city": "Big Sur",
+    "region": "Big Sur",
+    "cuisine": "Coastal California Grill",
+    "price_tier": "$$",
+    "vibes": [
+      "romantic",
+      "coastal",
+      "cliffside",
+      "sunset",
+      "bohemian",
+      "scenic"
+    ],
+    "signature_dishes": [
+      "The Famous Ambrosia Burger",
+      "Big Sur Roast Chicken with Sage Stuffing",
+      "Central Coast Artisanal Cheese Board"
+    ],
+    "hours": "Daily 11:30 AM - 10:00 PM",
+    "description": "Iconic 1949 redwood cliffside pavilion perched 800 feet above the Pacific Ocean with sweeping Big Sur views, open-air terrace seating, and a glowing circular fire pit."
+  },
+  {
+    "name": "Aubergine",
+    "city": "Carmel-by-the-Sea",
+    "region": "Carmel",
+    "cuisine": "Coastal California Tasting Menu",
+    "price_tier": "$$$$",
+    "vibes": [
+      "romantic",
+      "coastal",
+      "intimate",
+      "candlelit",
+      "fine dining",
+      "seaside"
+    ],
+    "signature_dishes": [
+      "Monterey Bay Abalone with Sea Lettuce",
+      "Dry-Aged Duck with Coastal Blackberry",
+      "Hokkaido Uni Custard with Caviar"
+    ],
+    "hours": "Wed-Sun 5:00 PM - 9:00 PM",
+    "description": "Intimate twelve-table Michelin-starred jewel box inside L'Auberge Carmel celebrating hyper-local Monterey Bay seafood and a 2,500-bottle cellar."
+  },
+  {
+    "name": "Bestia",
+    "city": "Los Angeles",
+    "region": "Los Angeles",
+    "cuisine": "Modern Regional Italian",
+    "price_tier": "$$$",
+    "vibes": [
+      "industrial",
+      "lively",
+      "loud",
+      "stylish",
+      "urban",
+      "celebratory"
+    ],
+    "signature_dishes": [
+      "Roasted Marrow Bone with Spinach Gnocchetti",
+      "Cavatelli alla Norcina",
+      "Alla 'Nduja Wood-Fired Pizza"
+    ],
+    "hours": "Daily 5:00 PM - 11:00 PM",
+    "description": "Pulsing Downtown LA Arts District warehouse restaurant celebrated for house-cured charcuterie, handmade pasta, and blistered sourdough pizzas."
+  },
+  {
+    "name": "n/naka",
+    "city": "Los Angeles",
+    "region": "Los Angeles",
+    "cuisine": "Modern Japanese Kaiseki",
+    "price_tier": "$$$$",
+    "vibes": [
+      "serene",
+      "intimate",
+      "meditative",
+      "quiet luxury",
+      "artful",
+      "romantic"
+    ],
+    "signature_dishes": [
+      "Spaghettini with Abalone, Pickled Cod Roe, and Truffle",
+      "Seasonal California-Japanese Zukuri Sashimi",
+      "A5 Miyazaki Wagyu with Smoked Soy"
+    ],
+    "hours": "Wed-Sat 5:00 PM - 9:30 PM",
+    "description": "Chef Niki Nakayama's tranquil Palms dining room presenting a poetic thirteen-course modern kaiseki progression rooted in California seasons."
+  },
+  {
+    "name": "Gjelina",
+    "city": "Venice",
+    "region": "Los Angeles",
+    "cuisine": "Wood-Fired California",
+    "price_tier": "$$$",
+    "vibes": [
+      "coastal",
+      "bohemian",
+      "patio",
+      "trendy",
+      "breezy",
+      "romantic"
+    ],
+    "signature_dishes": [
+      "Lamb Sausage Pizza with Confit Tomato and Rapini",
+      "Wood-Roasted Mushroom Toast with Goat Cheese",
+      "Charred Broccolini with Chili and Vinegar"
+    ],
+    "hours": "Daily 8:00 AM - 11:00 PM",
+    "description": "Abbot Kinney favorite pairing laid-back Venice Beach patio charm with fiercely seasonal vegetable-forward plates and blistered wood-oven pizzas."
+  },
+  {
+    "name": "The Lark",
+    "city": "Santa Barbara",
+    "region": "Santa Barbara",
+    "cuisine": "Coastal New American",
+    "price_tier": "$$$",
+    "vibes": [
+      "coastal",
+      "lively",
+      "romantic",
+      "patio",
+      "vintage",
+      "social"
+    ],
+    "signature_dishes": [
+      "Crispy Brussels Sprouts with Medjool Dates",
+      "Santa Barbara Sea Urchin Carbonara",
+      "Wood-Fired Pacific Halibut with Meyer Lemon"
+    ],
+    "hours": "Daily 5:00 PM - 10:00 PM",
+    "description": "Restored 1920s fish market in Santa Barbara's Funk Zone delivering vibrant shared plates, local Central Coast wines, and fire-pit patio warmth."
+  },
+  {
+    "name": "Addison",
+    "city": "San Diego",
+    "region": "San Diego",
+    "cuisine": "Contemporary California Gastronomy",
+    "price_tier": "$$$$",
+    "vibes": [
+      "grand",
+      "polished",
+      "celebratory",
+      "serene",
+      "fine dining",
+      "resort luxury"
+    ],
+    "signature_dishes": [
+      "Koshihikari Rice with Sesame, Smoked Sabayon, and Reggiano",
+      "Caviar Tart with Smoked Egg Yolk",
+      "Roasted Quail with Black Truffle Jus"
+    ],
+    "hours": "Wed-Sun 5:00 PM - 9:00 PM",
+    "description": "Southern California's three-Michelin-star sanctuary of poised limestone architecture, glowing hearths, and refined California gastronomy."
+  },
+  {
+    "name": "The Kitchen",
+    "city": "Sacramento",
+    "region": "Sacramento",
+    "cuisine": "Interactive California Tasting Menu",
+    "price_tier": "$$$$",
+    "vibes": [
+      "theatrical",
+      "interactive",
+      "convivial",
+      "playful",
+      "intimate",
+      "celebratory"
+    ],
+    "signature_dishes": [
+      "Seasonal Sacramento Valley Six-Course Demonstration Menu",
+      "Seared Hokkaido Scallop with Delta Asparagus",
+      "Live-Plated Artisan Cheese and Pastry Finale"
+    ],
+    "hours": "Wed-Sun 6:30 PM Single Seating",
+    "description": "Michelin-starred Sacramento dinner-party theater where guests mingle around the open culinary stage for interactive storytelling and vibrant local courses."
+  }
+]
