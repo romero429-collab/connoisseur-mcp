@@ -125,7 +125,7 @@ try {
     Pop-Location
 }
 
-$EnvVars = "LLM_PROVIDER=$LlmProvider,DEPLOYMENT_MODE=$DeploymentMode,CONNOISSEUR_DB_PATH=/tmp/connoisseur.db,HOST=0.0.0.0,GRADIO_SERVER_NAME=0.0.0.0"
+$EnvVars = "ENV=production,LLM_PROVIDER=$LlmProvider,DEPLOYMENT_MODE=$DeploymentMode,CONNOISSEUR_DB_PATH=/tmp/connoisseur.db,HOST=0.0.0.0"
 if ($BrandTenantId) {
     $EnvVars = "$EnvVars,BRAND_TENANT_ID=$BrandTenantId"
 }
@@ -143,7 +143,7 @@ $DeployArgs = @(
     "--min-instances", "0",
     "--max-instances", "2",
     "--concurrency", "20",
-    "--timeout", "300",
+    "--timeout", "120",
     "--set-env-vars", $EnvVars
 )
 if ($AllowUnauthenticated) {
@@ -172,16 +172,16 @@ Write-Host " URL      : $ServiceUrl" -ForegroundColor Green
 Write-Host "=================================================================" -ForegroundColor Green
 
 if ($AllowUnauthenticated -and $ServiceUrl) {
-    Write-Host "==> Verifying live /healthz and / endpoints..." -ForegroundColor Cyan
-    $healthResp = Invoke-WebRequest -Uri "$ServiceUrl/healthz" -UseBasicParsing -TimeoutSec 30
+    Write-Host "==> Verifying live /api/v1/health and / endpoints..." -ForegroundColor Cyan
+    $healthResp = Invoke-WebRequest -Uri "$ServiceUrl/api/v1/health" -UseBasicParsing -TimeoutSec 30
     $healthJson = $healthResp.Content | ConvertFrom-Json
     if ($healthResp.StatusCode -ne 200 -or $healthJson.status -ne "ok") {
-        throw "Healthz probe failed: HTTP $($healthResp.StatusCode)"
+        throw "Health probe failed: HTTP $($healthResp.StatusCode)"
     }
     $rootResp = Invoke-WebRequest -Uri "$ServiceUrl/" -UseBasicParsing -TimeoutSec 30
     $brandOk = ($rootResp.Content -match "Connoisseur AI")
     if ($rootResp.StatusCode -ne 200 -or -not $brandOk) {
         throw "Root HTML probe failed: HTTP $($rootResp.StatusCode)"
     }
-    Write-Host "[PASS] /healthz HTTP $($healthResp.StatusCode) (venues=$($healthJson.venue_count), provider=$($healthJson.llm_provider)) | / HTTP $($rootResp.StatusCode) | URL=$ServiceUrl" -ForegroundColor Green
+    Write-Host "[PASS] /api/v1/health HTTP $($healthResp.StatusCode) (venues=$($healthJson.venue_count), provider=$($healthJson.llm_provider)) | / HTTP $($rootResp.StatusCode) | URL=$ServiceUrl" -ForegroundColor Green
 }

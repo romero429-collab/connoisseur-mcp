@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Turnkey Google Cloud Run deployment for Connoisseur AI V2 (zero local Docker required).
+# Turnkey Google Cloud Run deployment for Connoisseur AI V2.1 (zero local Docker required).
 # Works directly from Google Cloud Shell, Linux, or macOS.
 
 set -euo pipefail
@@ -44,7 +44,7 @@ if ! gcloud artifacts repositories describe "${AR_REPO}" --location "${REGION}" 
   gcloud artifacts repositories create "${AR_REPO}" \
     --repository-format docker \
     --location "${REGION}" \
-    --description "Connoisseur AI V2 container images" \
+    --description "Connoisseur AI V2.1 container images" \
     --project "${PROJECT_ID}"
 fi
 
@@ -57,7 +57,7 @@ gcloud builds submit \
   .
 popd >/dev/null
 
-ENV_VARS="LLM_PROVIDER=${LLM_PROVIDER},DEPLOYMENT_MODE=${DEPLOYMENT_MODE},CONNOISSEUR_DB_PATH=/tmp/connoisseur.db,HOST=0.0.0.0,GRADIO_SERVER_NAME=0.0.0.0"
+ENV_VARS="ENV=production,LLM_PROVIDER=${LLM_PROVIDER},DEPLOYMENT_MODE=${DEPLOYMENT_MODE},CONNOISSEUR_DB_PATH=/tmp/connoisseur.db,HOST=0.0.0.0"
 if [ -n "${BRAND_TENANT_ID}" ]; then
   ENV_VARS="${ENV_VARS},BRAND_TENANT_ID=${BRAND_TENANT_ID}"
 fi
@@ -75,7 +75,7 @@ DEPLOY_ARGS=(
   --min-instances 0
   --max-instances 2
   --concurrency 20
-  --timeout 300
+  --timeout 120
   --set-env-vars "${ENV_VARS}"
 )
 
@@ -98,14 +98,14 @@ SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" \
 
 echo ""
 echo "================================================================="
-echo " Connoisseur AI V2 deployed successfully!"
+echo " Connoisseur AI V2.1 deployed successfully!"
 echo " Image : ${IMAGE_URI}"
 echo " URL   : ${SERVICE_URL}"
 echo "================================================================="
 
 if [ "${ALLOW_UNAUTHENTICATED}" = "true" ] && [ -n "${SERVICE_URL}" ]; then
-  echo "==> Verifying live /healthz and / endpoints..."
-  HEALTH_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}/healthz")"
+  echo "==> Verifying live /api/v1/health and / endpoints..."
+  HEALTH_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}/api/v1/health")"
   ROOT_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}/")"
-  echo "[PASS] /healthz HTTP ${HEALTH_CODE} | / HTTP ${ROOT_CODE} | URL=${SERVICE_URL}"
+  echo "[PASS] /api/v1/health HTTP ${HEALTH_CODE} | / HTTP ${ROOT_CODE} | URL=${SERVICE_URL}"
 fi

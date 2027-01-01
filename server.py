@@ -26,15 +26,20 @@ def _v2_tools_enabled() -> bool:
     return flag in {"1", "true", "yes", "on"}
 
 
-def _build_stdio_scope_resolver():
+def _build_stdio_scope_resolver(store: SQLiteRestaurantStore | None = None):
+    active_store = store if store is not None else _store
     tenant_slug = os.environ.get("CONNOISSEUR_TENANT_SLUG", "").strip()
     if not tenant_slug:
         return TenantScope.discovery
-    cfg = _store.resolve_tenant_by_slug(tenant_slug)
+    cfg = active_store.resolve_tenant_by_slug(tenant_slug)
     if cfg is not None and cfg.mode == "brand":
         locked_scope = TenantScope.brand(cfg.tenant_id, cfg.slug)
         return lambda: locked_scope
-    return TenantScope.discovery
+    logger.error(
+        "Refusing to start MCP stdio server: invalid or non-brand CONNOISSEUR_TENANT_SLUG=%r",
+        tenant_slug,
+    )
+    raise ValueError(f"Invalid or unknown CONNOISSEUR_TENANT_SLUG: {tenant_slug!r}")
 
 
 _store = SQLiteRestaurantStore(data_dir=data_loader.get_data_dir())

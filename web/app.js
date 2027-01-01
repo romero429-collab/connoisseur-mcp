@@ -7,6 +7,7 @@
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/;
 
   const state = {
     tenantSlug: "",
@@ -116,11 +117,20 @@
     const theme = tenant.theme || {};
     const root = document.documentElement;
 
-    if (theme.primary) root.style.setProperty("--brand-primary", theme.primary);
-    if (theme.secondary) root.style.setProperty("--brand-secondary", theme.secondary);
-    if (theme.accent) root.style.setProperty("--brand-accent", theme.accent);
-    if (theme.surface) root.style.setProperty("--brand-surface", theme.surface);
-    if (theme.text) root.style.setProperty("--brand-text", theme.text);
+    const safeColor = (val) =>
+      typeof val === "string" && HEX_COLOR_RE.test(val.trim()) ? val.trim() : null;
+
+    const primaryColor = safeColor(theme.primary);
+    const secondaryColor = safeColor(theme.secondary);
+    const accentColor = safeColor(theme.accent);
+    const surfaceColor = safeColor(theme.surface);
+    const textColor = safeColor(theme.text);
+
+    if (primaryColor) root.style.setProperty("--brand-primary", primaryColor);
+    if (secondaryColor) root.style.setProperty("--brand-secondary", secondaryColor);
+    if (accentColor) root.style.setProperty("--brand-accent", accentColor);
+    if (surfaceColor) root.style.setProperty("--brand-surface", surfaceColor);
+    if (textColor) root.style.setProperty("--brand-text", textColor);
 
     const displayName = tenant.name || "Connoisseur AI";
     el.brandTitle.textContent = displayName;
@@ -174,7 +184,7 @@
 
   async function loadHealth() {
     try {
-      const resp = await fetch("/healthz");
+      const resp = await fetch("/api/v1/health");
       if (!resp.ok) return;
       const data = await resp.json();
       state.providerLabel =
@@ -413,6 +423,7 @@
     nameGroup.appendChild(createNode("label", "field-label", "Guest Name"));
     const nameInput = createNode("input", "field-input");
     nameInput.type = "text";
+    nameInput.maxLength = 120;
     nameInput.placeholder = "Your full name";
     nameInput.value = draft.guest_name || "";
     nameGroup.appendChild(nameInput);
@@ -421,6 +432,7 @@
     dietGroup.appendChild(createNode("label", "field-label", "Dietary / Allergy Notes"));
     const dietInput = createNode("input", "field-input");
     dietInput.type = "text";
+    dietInput.maxLength = 500;
     dietInput.placeholder = "e.g. Gluten-free, shellfish allergy";
     dietInput.value = draft.dietary_notes || "";
     dietGroup.appendChild(dietInput);
@@ -613,6 +625,8 @@
             elicRow.appendChild(buildElicitationCard(data));
             el.chatMessages.appendChild(elicRow);
             el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+          } else if (eventName === "error") {
+            bubble.textContent = (data && data.detail) || "Concierge stream interrupted. Please retry.";
           } else if (eventName === "done") {
             if (data.session_state) {
               state.sessionState = data.session_state;
@@ -1157,6 +1171,7 @@
     dtGrp.appendChild(createNode("label", "field-label", "Date & Time"));
     const dtInput = createNode("input", "field-input");
     dtInput.type = "text";
+    dtInput.maxLength = 120;
     dtInput.value = "Friday 7:00 PM";
     dtGrp.appendChild(dtInput);
 
@@ -1168,6 +1183,7 @@
     guestGrp.appendChild(createNode("label", "field-label", "Guest Name"));
     const guestInput = createNode("input", "field-input");
     guestInput.type = "text";
+    guestInput.maxLength = 120;
     guestInput.placeholder = "Your name";
     guestGrp.appendChild(guestInput);
 
@@ -1175,6 +1191,7 @@
     dietGrp.appendChild(createNode("label", "field-label", "Dietary / Allergen Notes"));
     const dietInput = createNode("input", "field-input");
     dietInput.type = "text";
+    dietInput.maxLength = 500;
     dietInput.placeholder = "Optional allergy alerts";
     dietGrp.appendChild(dietInput);
 

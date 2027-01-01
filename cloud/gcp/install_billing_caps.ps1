@@ -205,6 +205,8 @@ if ($ForceRedeployFunction -or $fnCheck.ExitCode -ne 0 -or $fnCheck.Text.Trim() 
         "--entry-point", "stop_billing",
         "--trigger-topic", $TopicName,
         "--service-account", $ServiceAccountEmail,
+        "--ingress-settings=internal-only",
+        "--timeout=60",
         "--memory", "256Mi",
         "--max-instances", "2",
         "--quiet"

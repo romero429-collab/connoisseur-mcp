@@ -242,9 +242,11 @@ class OllamaEmbedder:
         dim: int = 768,
         timeout_seconds: float = 15.0,
     ) -> None:
+        from engine.guardrails import validate_provider_url
+
         self.model = model.strip() or "nomic-embed-text"
         self.model_id = f"ollama:{self.model}"
-        self.base_url = base_url.rstrip("/")
+        self.base_url = validate_provider_url(base_url, allow_loopback=True).rstrip("/")
         self.dim = int(dim)
         self.timeout_seconds = float(timeout_seconds)
 
@@ -255,6 +257,7 @@ class OllamaEmbedder:
             f"{self.base_url}/api/embeddings",
             json={"model": self.model, "prompt": text},
             timeout=self.timeout_seconds,
+            follow_redirects=False,
         )
         resp.raise_for_status()
         data = resp.json()

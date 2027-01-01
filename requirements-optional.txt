@@ -1,8 +1,0 @@
-# Connoisseur AI — Optional Legacy Gradio UI & IBM watsonx.ai Dependencies
-# Install only if running the legacy Gradio host (app.py) or IBM watsonx.ai provider:
-#   pip install -r requirements.txt -r requirements-optional.txt
-
-gradio>=5.12.0
-langchain-core>=0.3.40
-langchain-ibm>=0.3.8
-ibm-watsonx-ai

@@ -1,11 +1,11 @@
-# Connoisseur AI V2 — Slim Production Runtime & Test Dependencies (Python >= 3.11)
-# Heavy optional UI/enterprise providers (Gradio, IBM watsonx.ai) live in requirements-optional.txt.
+# Connoisseur AI V2.1 — Slim Production Runtime Dependencies (Python >= 3.11)
+# Test and development tools live in requirements-dev.txt.
 
 # Production FastAPI Web App & ASGI Server
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 
-# Model Context Protocol (Server, Client & FastMCP 2.0 Streamable HTTP)
+# Model Context Protocol (Server & FastMCP 2.0 Streamable HTTP)
 fastmcp>=2.0.0
 mcp>=1.6.0
 
@@ -17,7 +17,3 @@ pydantic>=2.9.0
 httpx>=0.27.0
 anthropic>=0.49.0
 python-dotenv>=1.0.1
-
-# Automated Verification & Eval Suite
-pytest>=8.0.0
-pytest-asyncio>=0.25.0

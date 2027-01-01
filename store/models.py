@@ -78,9 +78,9 @@ class SearchFilters(BaseModel):
     cuisines: list[str] = Field(default_factory=list)
     dietary_required: list[str] = Field(default_factory=list)
     allergen_exclude: list[str] = Field(default_factory=list)
-    user_lat: float | None = Field(default=None, ge=-90.0, le=90.0)
-    user_lng: float | None = Field(default=None, ge=-180.0, le=180.0)
-    radius_km: float | None = Field(default=None, gt=0.0, le=20000.0)
+    user_lat: float | None = Field(default=None, ge=-90.0, le=90.0, allow_inf_nan=False)
+    user_lng: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
+    radius_km: float | None = Field(default=None, gt=0.0, le=20000.0, allow_inf_nan=False)
 
 
 class VenueRecord(BaseModel):

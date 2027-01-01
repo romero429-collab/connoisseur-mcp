@@ -1,4 +1,4 @@
-# Declarative Knative Cloud Run Service Manifest for Connoisseur AI V2
+# Declarative Knative Cloud Run Service Manifest for Connoisseur AI V2.1
 # Replace PROJECT_ID and REGION placeholders before applying with:
 #   gcloud run services replace cloud/gcp/service.yaml --region=us-central1
 apiVersion: serving.knative.dev/v1
@@ -11,7 +11,7 @@ metadata:
     cloud.googleapis.com/location: REGION
   annotations:
     run.googleapis.com/ingress: all
-    run.googleapis.com/description: "Connoisseur AI V2 Dual-Mode Restaurant Concierge & MCP 2.0 Platform"
+    run.googleapis.com/description: "Connoisseur AI V2.1 Dual-Mode Restaurant Concierge & MCP 2.0 Platform"
 spec:
   template:
     metadata:
@@ -22,8 +22,10 @@ spec:
         run.googleapis.com/startup-cpu-boost: "true"
         run.googleapis.com/execution-environment: gen2
     spec:
+      # Recommended dedicated least-privilege runtime service account (grant only roles/secretmanager.secretAccessor on bound secrets):
+      # serviceAccountName: connoisseur-runtime-sa@PROJECT_ID.iam.gserviceaccount.com
       containerConcurrency: 20
-      timeoutSeconds: 300
+      timeoutSeconds: 120
       containers:
         - name: connoisseur-ai
           image: REGION-docker.pkg.dev/PROJECT_ID/connoisseur-mcp/connoisseur-ai:latest
@@ -39,15 +41,17 @@ spec:
               cpu: "1"
               memory: 1Gi
           env:
+            - name: ENV
+              value: "production"
             - name: HOST
               value: "0.0.0.0"
             - name: CONNOISSEUR_DB_PATH
               value: "/tmp/connoisseur.db"
             - name: LLM_PROVIDER
-              value: "auto"
+              value: "demo"
             - name: DEPLOYMENT_MODE
               value: "discovery"
-            # Uncomment Secret Manager bindings below for live LLM & persistent HMAC signing:
+            # Uncomment Secret Manager bindings below for live LLM, persistent HMAC signing, and /mcp Bearer auth:
             # - name: GEMINI_API_KEY
             #   valueFrom:
             #     secretKeyRef:
@@ -63,9 +67,14 @@ spec:
             #     secretKeyRef:
             #       name: connoisseur-booking-secret
             #       key: latest
+            # - name: MCP_API_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: connoisseur-mcp-api-key
+            #       key: latest
           startupProbe:
             httpGet:
-              path: /healthz
+              path: /api/v1/health
               port: 8080
             initialDelaySeconds: 3
             periodSeconds: 5
@@ -73,7 +82,7 @@ spec:
             failureThreshold: 12
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /api/v1/health
               port: 8080
             periodSeconds: 30
             timeoutSeconds: 5

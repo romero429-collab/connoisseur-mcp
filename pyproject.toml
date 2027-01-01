@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "connoisseur-mcp"
-version = "2.0.0"
+version = "2.1.0"
 description = "Dual-Mode AI Restaurant Concierge & MCP 2.0 Platform (B2C Discovery + Dedicated B2B Restaurant Brand Mode) with SQLite FTS5/NumPy Hybrid Search, HITL Reservations, and Zero-Trust Security Guardrails."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -20,7 +20,6 @@ keywords = [
     "hospitality-ai",
     "anthropic",
     "openai",
-    "gradio",
     "cloud-run",
 ]
 classifiers = [
@@ -45,12 +44,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-legacy = [
-    "gradio>=5.12.0",
-    "langchain-core>=0.3.40",
-    "langchain-ibm>=0.3.8",
-    "ibm-watsonx-ai",
-]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.25.0",

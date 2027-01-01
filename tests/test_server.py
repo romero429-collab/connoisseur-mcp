@@ -251,9 +251,11 @@ def test_zero_trust_external_data_dir_override_rejected(monkeypatch: pytest.Monk
 def test_zero_trust_scrubbed_env_strips_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
     """Zero-Trust Least-Privilege: build_scrubbed_env never forwards API keys or credentials."""
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-secret-do-not-leak")
-    monkeypatch.setenv("WATSONX_APIKEY", "wx-secret-do-not-leak")
+    monkeypatch.setenv("GEMINI_API_KEY", "gem-secret-do-not-leak")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-openai-secret")
+    monkeypatch.setenv("BOOKING_SIGNING_SECRET", "hmac-secret-do-not-leak")
     env = build_scrubbed_env()
     assert "ANTHROPIC_API_KEY" not in env
-    assert "WATSONX_APIKEY" not in env
+    assert "GEMINI_API_KEY" not in env
     assert "OPENAI_API_KEY" not in env
+    assert "BOOKING_SIGNING_SECRET" not in env

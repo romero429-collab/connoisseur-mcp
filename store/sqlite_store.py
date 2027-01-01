@@ -188,7 +188,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     draft_id TEXT PRIMARY KEY,
     tenant_id TEXT NOT NULL REFERENCES tenants(tenant_id) ON DELETE CASCADE,
     venue_id TEXT NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
-    idempotency_key TEXT UNIQUE,
+    idempotency_key TEXT,
     party_size INTEGER NOT NULL,
     date_iso TEXT NOT NULL,
     time_slot TEXT NOT NULL,
@@ -200,7 +200,8 @@ CREATE TABLE IF NOT EXISTS reservations (
     status TEXT NOT NULL CHECK(status IN ('draft', 'confirmed', 'cancelled', 'expired')),
     token_hash TEXT NOT NULL DEFAULT '',
     expires_at TEXT NOT NULL DEFAULT '',
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    UNIQUE(tenant_id, idempotency_key)
 );
 
 CREATE VIRTUAL TABLE IF NOT EXISTS restaurants_fts USING fts5(
@@ -225,6 +226,7 @@ CREATE INDEX IF NOT EXISTS idx_allergen_tenant_allergen ON allergen_matrix(tenan
 CREATE INDEX IF NOT EXISTS idx_pdr_tenant_venue ON private_dining_rooms(tenant_id, venue_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_tenant ON reviews(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_reservations_tenant_status ON reservations(tenant_id, status);
+CREATE INDEX IF NOT EXISTS idx_reservations_expires_at ON reservations(status, expires_at);
 """
 
 
@@ -411,7 +413,60 @@ class SQLiteRestaurantStore(RestaurantStore):
     def _init_schema(self) -> None:
         with self._connect() as conn:
             conn.executescript(_SCHEMA_SQL)
-            conn.commit()
+            # Migrate legacy global idempotency_key UNIQUE constraint to tenant-scoped UNIQUE(tenant_id, idempotency_key)
+            tbl = conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'reservations'"
+            ).fetchone()
+            if tbl and "idempotency_key TEXT UNIQUE" in str(tbl["sql"]):
+                conn.execute("BEGIN IMMEDIATE;")
+                try:
+                    conn.execute("ALTER TABLE reservations RENAME TO _reservations_legacy;")
+                    conn.execute(
+                        """
+                        CREATE TABLE reservations (
+                            draft_id TEXT PRIMARY KEY,
+                            tenant_id TEXT NOT NULL REFERENCES tenants(tenant_id) ON DELETE CASCADE,
+                            venue_id TEXT NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
+                            idempotency_key TEXT,
+                            party_size INTEGER NOT NULL,
+                            date_iso TEXT NOT NULL,
+                            time_slot TEXT NOT NULL,
+                            guest_name TEXT NOT NULL,
+                            guest_email TEXT NOT NULL DEFAULT '',
+                            guest_phone TEXT NOT NULL DEFAULT '',
+                            dietary_notes TEXT NOT NULL DEFAULT '',
+                            special_requests TEXT NOT NULL DEFAULT '',
+                            status TEXT NOT NULL CHECK(status IN ('draft', 'confirmed', 'cancelled', 'expired')),
+                            token_hash TEXT NOT NULL DEFAULT '',
+                            expires_at TEXT NOT NULL DEFAULT '',
+                            created_at TEXT NOT NULL,
+                            UNIQUE(tenant_id, idempotency_key)
+                        );
+                        """
+                    )
+                    conn.execute(
+                        """
+                        INSERT INTO reservations
+                        SELECT draft_id, tenant_id, venue_id, idempotency_key,
+                               party_size, date_iso, time_slot, guest_name,
+                               guest_email, guest_phone, dietary_notes, special_requests,
+                               status, token_hash, expires_at, created_at
+                        FROM _reservations_legacy;
+                        """
+                    )
+                    conn.execute("DROP TABLE _reservations_legacy;")
+                    conn.execute(
+                        "CREATE INDEX IF NOT EXISTS idx_reservations_tenant_status ON reservations(tenant_id, status);"
+                    )
+                    conn.execute(
+                        "CREATE INDEX IF NOT EXISTS idx_reservations_expires_at ON reservations(status, expires_at);"
+                    )
+                    conn.commit()
+                except Exception:
+                    conn.rollback()
+                    raise
+            else:
+                conn.commit()
 
     def _load_embedder_state_if_present(self) -> bool:
         if not isinstance(self._embedder, TfidfEmbedder):
@@ -1689,14 +1744,19 @@ class SQLiteRestaurantStore(RestaurantStore):
     def get_competitor_names_for_scope(self, scope: TenantScope) -> list[str]:
         with self._connect() as conn:
             if scope.mode == "brand" or scope.locked:
-                rows = conn.execute(
+                venue_rows = conn.execute(
                     "SELECT name FROM restaurants WHERE tenant_id != ? ORDER BY LOWER(name) ASC",
                     (scope.tenant_id,),
                 ).fetchall()
-            else:
-                rows = conn.execute(
-                    "SELECT name FROM restaurants WHERE is_public = 0 ORDER BY LOWER(name) ASC"
+                brand_rows = conn.execute(
+                    "SELECT name FROM tenants WHERE tenant_id != ? AND mode = 'brand' ORDER BY LOWER(name) ASC",
+                    (scope.tenant_id,),
                 ).fetchall()
+                names = [str(r["name"]) for r in venue_rows] + [str(r["name"]) for r in brand_rows]
+                return list(dict.fromkeys(names))
+            rows = conn.execute(
+                "SELECT name FROM restaurants WHERE is_public = 0 ORDER BY LOWER(name) ASC"
+            ).fetchall()
         return [str(r["name"]) for r in rows]
 
     def get_culinary_map_text(self, scope: TenantScope) -> str:

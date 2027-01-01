@@ -13,6 +13,7 @@ Exposes:
 from __future__ import annotations
 
 import logging
+import math
 import re
 from collections.abc import Callable
 from typing import Any
@@ -412,15 +413,48 @@ def create_mcp_server(
             """
             try:
                 scope = resolve_scope()
+
+                def _validate_str_list(
+                    items: list[str] | None, field: str, max_items: int = 10, max_len: int = 64
+                ) -> list[str]:
+                    if items is None:
+                        return []
+                    if not isinstance(items, list):
+                        raise ValueError(f"{field} must be a list of strings.")
+                    if len(items) > max_items:
+                        raise ValueError(f"{field} cannot exceed {max_items} items.")
+                    cleaned_items: list[str] = []
+                    for item in items:
+                        if not isinstance(item, str):
+                            raise ValueError(f"{field} entries must be strings.")
+                        s = item.strip()
+                        if len(s) > max_len:
+                            raise ValueError(f"{field} entry exceeds {max_len} characters.")
+                        if s:
+                            cleaned_items.append(s)
+                    return cleaned_items
+
+                for f_name, f_val in (
+                    ("user_lat", user_lat),
+                    ("user_lng", user_lng),
+                    ("radius_km", radius_km),
+                ):
+                    if f_val is not None and (isinstance(f_val, bool) or not math.isfinite(float(f_val))):
+                        raise ValueError(f"{f_name} must be a finite number.")
+                if city is not None and len(city.strip()) > 100:
+                    raise ValueError("city exceeds maximum length of 100 characters.")
+                if region is not None and len(region.strip()) > 100:
+                    raise ValueError("region exceeds maximum length of 100 characters.")
+
                 filters = SearchFilters(
-                    price_tiers=price_tiers or [],
+                    price_tiers=_validate_str_list(price_tiers, "price_tiers", max_len=8),
                     max_price=max_price,
                     min_price=min_price,
-                    city=city,
-                    region=region,
-                    cuisines=cuisines or [],
-                    dietary_required=dietary_required or [],
-                    allergen_exclude=allergen_exclude or [],
+                    city=city.strip() if isinstance(city, str) and city.strip() else None,
+                    region=region.strip() if isinstance(region, str) and region.strip() else None,
+                    cuisines=_validate_str_list(cuisines, "cuisines"),
+                    dietary_required=_validate_str_list(dietary_required, "dietary_required"),
+                    allergen_exclude=_validate_str_list(allergen_exclude, "allergen_exclude"),
                     user_lat=user_lat,
                     user_lng=user_lng,
                     radius_km=radius_km,
@@ -470,11 +504,22 @@ def create_mcp_server(
             """Retrieve scoped menu items with optional venue, category, and dietary tag filters."""
             try:
                 scope = resolve_scope()
+                if venue_id is not None and len(venue_id.strip()) > 128:
+                    raise ValueError("venue_id exceeds maximum length of 128 characters.")
+                clean_category = data_loader._validate_optional_filter(category, "category")
+                if len(clean_category) > 100:
+                    raise ValueError("category exceeds maximum length of 100 characters.")
+                clean_dietary = data_loader._validate_optional_filter(dietary_tag, "dietary_tag")
+                if len(clean_dietary) > 64:
+                    raise ValueError("dietary_tag exceeds maximum length of 64 characters.")
                 if venue_id is not None and venue_id.strip():
                     if store.get_venue(scope, venue_id.strip()) is None:
                         return {"status": "not_found", "message": "Venue not found."}
                 items = store.get_menu_items(
-                    scope, venue_id=venue_id, category=category, dietary_tag=dietary_tag
+                    scope,
+                    venue_id=venue_id,
+                    category=clean_category,
+                    dietary_tag=clean_dietary,
                 )
                 return {
                     "status": "ok" if items else "no_matches",
@@ -523,6 +568,13 @@ def create_mcp_server(
             """Retrieve private dining rooms, capacities, minimum spends, AV capabilities, and event rules."""
             try:
                 scope = resolve_scope()
+                if venue_id is not None and len(venue_id.strip()) > 128:
+                    raise ValueError("venue_id exceeds maximum length of 128 characters.")
+                if min_guests is not None:
+                    if isinstance(min_guests, bool) or not isinstance(min_guests, int):
+                        raise ValueError("min_guests must be an integer.")
+                    if min_guests < 1 or min_guests > 500:
+                        raise ValueError("min_guests must be between 1 and 500.")
                 if venue_id is not None and venue_id.strip():
                     if store.get_venue(scope, venue_id.strip()) is None:
                         return {"status": "not_found", "message": "Venue not found."}

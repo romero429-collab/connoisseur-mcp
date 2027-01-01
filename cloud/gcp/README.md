@@ -1,6 +1,6 @@
-# Deploying Connoisseur AI on Google Cloud Run
+# Deploying Connoisseur AI V2.1 on Google Cloud Run
 
-This deployment stack packages **Connoisseur AI** (the Gradio concierge host + embedded stdio MCP server + restaurant catalog) into a hardened, non-root container image optimized for **Google Cloud Run** with automatic scale-to-zero.
+This deployment stack packages **Connoisseur AI V2.1** (FastAPI web backend, 3-zone editorial SPA, SQLite FTS5 + NumPy hybrid engine, and Streamable HTTP `/mcp` surface) into a hardened, non-root, read-only `/app` container image optimized for **Google Cloud Run** with automatic scale-to-zero.
 
 ## Prerequisites
 
@@ -33,63 +33,60 @@ Or on **Windows PowerShell**:
 What `deploy.sh` / `deploy.ps1` does automatically:
 1. Enables Cloud Run, Cloud Build, Artifact Registry, and Secret Manager APIs.
 2. Creates the `connoisseur-mcp` Docker repository in Artifact Registry if needed.
-3. Builds and pushes the image remotely via `cloud/gcp/cloudbuild.yaml` (tagging `${BUILD_ID}` and `latest`).
-4. Deploys to Google Cloud Run using your authenticated `gcloud` session (no custom Cloud Build IAM required on fresh projects).
-5. Prints the live `https://*.run.app` URL and verifies HTTP `200` health automatically.
+3. Builds and pushes the slim production image remotely via `cloud/gcp/cloudbuild.yaml` (tagging `${BUILD_ID}` and `latest`, zero test tools baked in).
+4. Deploys to Google Cloud Run using your authenticated `gcloud` session (`--max-instances 2`, `--timeout 120`, `ENV=production`, `CONNOISSEUR_DB_PATH=/tmp/connoisseur.db`).
+5. Prints the live `https://*.run.app` URL and verifies HTTP `200` on `/api/v1/health` and `/`.
 
-Out of the box (without API keys), Connoisseur AI launches immediately in **Instant Demo Concierge** mode using live MCP stdio tools against your restaurant catalog.
+Out of the box (without API keys), Connoisseur AI V2.1 launches immediately in **Instant Demo Concierge** mode using deterministic grounded SQLite hybrid synthesis.
 
 ---
 
-## 2. Configure Live LLM API Keys via Secret Manager
+## 2. Configure Secrets via Google Cloud Secret Manager
 
-Never bake API keys into Docker images or commit them to source control. Store provider credentials in **Google Cloud Secret Manager** and pass them via `SECRET_BINDINGS` (or `-SecretBindings` in PowerShell).
+Never bake API keys or signing secrets into Docker images or commit them to source control. Store credentials in **Google Cloud Secret Manager** and bind them via `SECRET_BINDINGS` (or `-SecretBindings` in PowerShell).
 
-### Option A — Anthropic Claude (Recommended)
+### Recommended Production Secrets (`BOOKING_SIGNING_SECRET`, `MCP_API_KEY`, and LLM Keys)
 
 ```bash
+# 1. Persistent 32+ byte HMAC-SHA256 signing key for 2-phase HITL reservations
+openssl rand -hex 32 | gcloud secrets create connoisseur-booking-secret --data-file=-
+
+# 2. Optional Bearer API key protecting /mcp Streamable HTTP endpoint
+openssl rand -hex 24 | gcloud secrets create connoisseur-mcp-api-key --data-file=-
+
+# 3. Google Gemini (Recommended for <$5/mo Cloud Run)
+printf '%s' "your-gemini-key" | gcloud secrets create connoisseur-gemini-key --data-file=-
+
+LLM_PROVIDER="gemini" \
+SECRET_BINDINGS="GEMINI_API_KEY=connoisseur-gemini-key:latest,BOOKING_SIGNING_SECRET=connoisseur-booking-secret:latest,MCP_API_KEY=connoisseur-mcp-api-key:latest" \
+./cloud/gcp/deploy.sh
+```
+
+### Anthropic Claude or OpenAI
+
+```bash
+# Anthropic Claude
 printf '%s' "sk-ant-your-key" | gcloud secrets create connoisseur-anthropic-key --data-file=-
 
 LLM_PROVIDER="anthropic" \
-SECRET_BINDINGS="ANTHROPIC_API_KEY=connoisseur-anthropic-key:latest" \
+SECRET_BINDINGS="ANTHROPIC_API_KEY=connoisseur-anthropic-key:latest,BOOKING_SIGNING_SECRET=connoisseur-booking-secret:latest" \
 ./cloud/gcp/deploy.sh
-```
 
-### Option B — OpenAI or Google Gemini (OpenAI-Compatible Endpoint)
+# OpenAI
+printf '%s' "sk-your-openai-key" | gcloud secrets create connoisseur-openai-key --data-file=-
 
-```bash
-printf '%s' "your-api-key" | gcloud secrets create connoisseur-openai-key --data-file=-
-
-# For OpenAI (gpt-4o-mini):
 LLM_PROVIDER="openai" \
-SECRET_BINDINGS="OPENAI_API_KEY=connoisseur-openai-key:latest" \
+SECRET_BINDINGS="OPENAI_API_KEY=connoisseur-openai-key:latest,BOOKING_SIGNING_SECRET=connoisseur-booking-secret:latest" \
 ./cloud/gcp/deploy.sh
-
-# For Google Gemini via OpenAI-compatible API:
-gcloud run services update connoisseur-ai \
-  --region us-central1 \
-  --update-env-vars "LLM_PROVIDER=openai,OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai,OPENAI_MODEL=gemini-2.0-flash" \
-  --set-secrets "OPENAI_API_KEY=connoisseur-openai-key:latest"
 ```
 
-### Option C — IBM watsonx.ai
-
-```bash
-printf '%s' "your-watsonx-key" | gcloud secrets create connoisseur-watsonx-key --data-file=-
-
-gcloud run services update connoisseur-ai \
-  --region us-central1 \
-  --update-env-vars "LLM_PROVIDER=watsonx,WATSONX_AI_PROJECT_ID=your-project-id,WATSONX_URL=https://us-south.ml.cloud.ibm.com" \
-  --set-secrets "WATSONX_APIKEY=connoisseur-watsonx-key:latest"
-```
-
-Ensure the Cloud Run runtime service account holds `roles/secretmanager.secretAccessor` on any referenced secrets.
+Ensure the dedicated Cloud Run runtime service account (`connoisseur-runtime-sa@PROJECT_ID.iam.gserviceaccount.com`) holds least-privilege `roles/secretmanager.secretAccessor` only on referenced secrets.
 
 ---
 
 ## 3. Declarative Knative Deployment (`service.yaml`)
 
-For GitOps or infrastructure-as-code workflows, update `PROJECT_ID` and `REGION` in `cloud/gcp/service.yaml` and apply directly:
+For GitOps or infrastructure-as-code workflows, update `PROJECT_ID`, `REGION`, optional `serviceAccountName`, and Secret Manager bindings in `cloud/gcp/service.yaml` and apply directly:
 
 ```bash
 gcloud run services replace cloud/gcp/service.yaml --region us-central1
@@ -97,9 +94,13 @@ gcloud run services replace cloud/gcp/service.yaml --region us-central1
 
 ---
 
-## 4. Custom Domain Mapping for Restaurants & Hospitality Groups
+## 4. Custom Domain Mapping & Single-Brand Locking
 
-Map your brand domain (for example, `concierge.yourrestaurant.com`) to the Cloud Run service:
+Map a restaurant brand domain (for example, `concierge.yourrestaurant.com`) to a server-locked Brand Mode deployment:
+
+```powershell
+.\cloud\gcp\deploy.ps1 -ProjectId "your-gcp-project-id" -DeploymentMode brand -BrandTenantId harbor-group
+```
 
 ```bash
 gcloud beta run domain-mappings create \
@@ -108,28 +109,31 @@ gcloud beta run domain-mappings create \
   --region us-central1
 ```
 
-Follow the DNS record instructions printed by `gcloud` to enable automatic Google-managed TLS certificates.
-
 ---
 
-## 5. Cost Optimization (Scale-to-Zero)
+## 5. Cost Optimization & Billing Kill-Switch (`<$5/mo` Target)
 
-The deployment scripts and `service.yaml` configure:
+The deployment scripts and `service.yaml` enforce:
 
 - `--min-instances=0` — **zero idle compute charges** during off-hours
-- `--max-instances=5` — bounded concurrency cap protecting against traffic spikes
-- `--cpu=1`, `--memory=1Gi`, `--concurrency=20` — balanced footprint for hospitality workloads
+- `--max-instances=2` — bounded concurrency cap protecting against traffic spikes
+- `--cpu=1`, `--memory=1Gi`, `--concurrency=20`, `--timeout=120` — balanced hospitality footprint
 - `run.googleapis.com/startup-cpu-boost: "true"` — fast cold starts for the first diner session
 
-To eliminate cold starts during peak dinner service, raise `--min-instances=1` via Cloud Scheduler before service hours and return to `0` after closing.
+Install the optional monthly USD budget cap + Gen 2 Pub/Sub auto-shutoff kill-switch (`--ingress-settings=internal-only`, `--timeout=60`):
+
+```powershell
+.\cloud\gcp\install_billing_caps.ps1 -HostProjectId "your-gcp-project-id" -CapUsd 10
+```
 
 ---
 
 ## 6. Production Security Checklist
 
-- [x] Non-root container user (`appuser`, UID `10001`) with `allowPrivilegeEscalation: false`
-- [x] Least-privilege subprocess env scrubbing: LLM keys stored in Cloud Run are **never** forwarded to the `server.py` MCP stdio subprocess
-- [x] Strict read-only data containment (`DATA_DIR` constrained inside `/app`, 5 MB file limit)
-- [x] Gradio `share=False` hardcoded (no third-party public tunnels)
-- [x] Set `ALLOW_UNAUTHENTICATED=false` for private internal staff/concierge deployments behind IAM or Identity-Aware Proxy (IAP)
-- [x] Rotate API keys in Secret Manager without rebuilding container images
+- [x] Non-root container user (`appuser`, UID `10001`) with `allowPrivilegeEscalation: false` and read-only `root:root` `/app` (`chmod -R a+rX,a-w /app`)
+- [x] Slim runtime image (`requirements.txt` only — zero `pytest` or dev/legacy packages)
+- [x] GFE-safe `/api/v1/health` startup, liveness, and Docker healthcheck probes
+- [x] Per-IP sliding-window rate limiting (rightmost untrusted `X-Forwarded-For` hop), 64 KiB/256 KiB body size caps, strict CSP/HSTS/COOP/Permissions-Policy headers, and `/docs` disabled in `ENV=production`
+- [x] Optional `MCP_API_KEY` constant-time Bearer auth + `Origin` anti-DNS-rebinding validation on `/mcp`
+- [x] Set `ALLOW_UNAUTHENTICATED=false` for private internal staff deployments behind IAM or IAP
+- [x] Rotate API keys and `BOOKING_SIGNING_SECRET` in Secret Manager without rebuilding container images

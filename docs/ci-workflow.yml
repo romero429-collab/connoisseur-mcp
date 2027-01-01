@@ -23,17 +23,17 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
-          cache-dependency-path: "requirements.txt"
+          cache-dependency-path: "requirements-dev.txt"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-optional.txt
+          pip install -r requirements-dev.txt
 
       - name: Compile check
         run: >
           python -m py_compile
-          api.py mcp_surface.py server.py client.py data_loader.py app.py
+          api.py mcp_surface.py server.py data_loader.py
           store/models.py store/base.py store/embeddings.py store/sqlite_store.py
           engine/cache.py engine/guardrails.py engine/router.py
           scripts/build_index.py scripts/smoke_test.py evals/run_evals.py

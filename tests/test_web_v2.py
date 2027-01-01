@@ -100,10 +100,11 @@ def test_venues_endpoint_returns_coordinates_for_map_and_binding_resolution(
     )
 
     monkeypatch.delenv("PORT", raising=False)
-    monkeypatch.delenv("GRADIO_SERVER_PORT", raising=False)
     monkeypatch.delenv("HOST", raising=False)
-    monkeypatch.delenv("GRADIO_SERVER_NAME", raising=False)
     assert api_module.resolve_api_binding() == ("127.0.0.1", 8080)
 
     monkeypatch.setenv("PORT", "9090")
     assert api_module.resolve_api_binding() == ("0.0.0.0", 9090)
+
+    monkeypatch.setenv("HOST", "127.0.0.1")
+    assert api_module.resolve_api_binding() == ("127.0.0.1", 9090)

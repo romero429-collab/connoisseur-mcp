@@ -300,6 +300,7 @@ def test_sse_chat_event_order_multiturn_refinement_and_brand_leak_guard(
 
 def test_hitl_reservation_elicitation_confirm_idempotency_and_tamper_guards(
     test_client: tuple[TestClient, SQLiteRestaurantStore],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Verify booking chat emits elicitation with 0 confirmed DB rows, HMAC validation, and replay safety."""
     client, store = test_client
@@ -390,19 +391,22 @@ def test_hitl_reservation_elicitation_confirm_idempotency_and_tamper_guards(
         ).fetchone()[0]
     assert confirmed_after == 1
 
-    # Step 6: Expired draft token -> 409 Conflict
+    # Step 6: Expired draft token -> 409 Conflict (with hardened 30..3600s TTL bounds)
+    import engine.guardrails as guardrails_mod
+
     r_exp_draft = client.post(
         "/api/v1/reservations/draft",
         json={
             "venue_id": "benu-sf",
             "party_size": 2,
             "requested_at": "Saturday 8pm",
-            "ttl_seconds": 1,
+            "ttl_seconds": 30,
         },
     )
     assert r_exp_draft.status_code == 200
     exp_draft = r_exp_draft.json()
-    time.sleep(1.2)
+    real_now = time.time()
+    monkeypatch.setattr(guardrails_mod.time, "time", lambda: real_now + 35.0)
     r_exp_confirm = client.post(
         "/api/v1/reservations/confirm",
         json={
@@ -411,7 +415,7 @@ def test_hitl_reservation_elicitation_confirm_idempotency_and_tamper_guards(
             "idempotency_key": "idem-expired-1",
         },
     )
-    assert r_exp_confirm.status_code in (403, 409)
+    assert r_exp_confirm.status_code == 409
 
     # Step 7: Oversized party triggers 422 with private dining email guidance
     r_large = client.post(
