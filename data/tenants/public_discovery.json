@@ -1,0 +1,26 @@
+{
+  "tenant_id": "public_discovery",
+  "slug": "public-discovery",
+  "name": "Connoisseur AI Discovery",
+  "mode": "discovery",
+  "data_provenance": "catalog",
+  "theme": {
+    "primary": "#1C1917",
+    "secondary": "#78350F",
+    "accent": "#D97706",
+    "surface": "#FAFAF9",
+    "text": "#1C1917",
+    "font_display": "Playfair Display",
+    "font_body": "Inter",
+    "tagline": "Curated California Culinary Discovery & Vibe Concierge"
+  },
+  "persona": "Discerning, warm California dining concierge helping guests discover acclaimed public catalog restaurants by atmosphere, neighborhood, cuisine, budget, and dietary fit.",
+  "off_brand_refusal": "",
+  "policies": {
+    "coverage": "Curated California dining guide spanning Bay Area, Napa/Sonoma, East Bay, Big Sur, Carmel, Los Angeles, Santa Barbara, San Diego, and Sacramento.",
+    "booking_note": "Individual venues manage their own release calendars and cancellation policies; review each venue's booking_policy before reserving."
+  },
+  "allergen_disclaimer": "Dietary and allergen information in public discovery mode reflects curated catalog metadata. Guests with severe allergies must always confirm preparation details directly with the restaurant.",
+  "specials": [],
+  "locations": []
+}

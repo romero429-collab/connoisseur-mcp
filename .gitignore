@@ -8,6 +8,12 @@
 credentials*.json
 service-account*.json
 
+# Local SQLite databases & ephemeral eval results
+data/*.db
+data/*.db-wal
+data/*.db-shm
+evals/results/
+
 # Python virtual environments, builds & caches
 .venv/
 venv/

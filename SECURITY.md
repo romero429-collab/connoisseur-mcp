@@ -1,38 +1,42 @@
-# Security Policy
+# Security Policy — Connoisseur AI V2
 
 ## Zero-Trust Security Architecture
 
-Connoisseur AI is engineered with defense-in-depth controls suitable for commercial hospitality deployments:
+Connoisseur AI V2 is engineered with defense-in-depth controls for commercial multi-tenant hospitality deployments:
 
-1. **Subprocess Credential Scrubbing (Least-Privilege Env)**
-   - Both the Gradio concierge host (`app.py`) and reference MCP client (`client.py`) spawn `server.py` over stdio using an explicit OS environment allowlist (`build_scrubbed_env()`).
-   - Host secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `WATSONX_APIKEY`, and all non-allowlisted variables) are **never** forwarded to the MCP server subprocess.
-2. **Strict Read-Only Path Containment**
-   - `data_loader.safe_resolve_path()` and `get_data_dir()` enforce canonical path resolution (`Path.resolve(strict=True)`) and verify `is_relative_to(PROJECT_ROOT)` and `is_relative_to(data_dir)`.
-   - Parent directory traversal (`..`), absolute paths, drive-letter paths, UNC paths, null bytes, symlink escapes, and non-regular files are unconditionally rejected.
-   - Catalog reads are strictly read-only with a hard 5 MB file size limit (`MAX_FILE_SIZE_BYTES`).
-3. **Runtime Tool Allowlist & Prompt Isolation**
-   - MCP tool schemas are discovered dynamically at runtime (`discover_mcp_tools`). Every LLM-emitted tool call is verified against the live server allowlist before `call_tool()` executes.
-   - Tool payloads are isolated inside structured `ToolMessage` turns and never interpolated into `SystemMessage`.
-4. **Bounded Execution & Sanitized Error Boundaries**
-   - Hard runtime limits enforce `MAX_TOOL_ITERATIONS = 6`, `TOOL_CALL_TIMEOUT_SEC = 15.0`, `MAX_USER_PROMPT_CHARS = 2000`, `MAX_QUERY_LENGTH = 500`, and `max_results` clamping `[1, 20]`.
-   - Unexpected exceptions are logged to `stderr` and returned as sanitized messages with zero stack traces exposed to end users.
-5. **Network & Container Hardening**
-   - `app.py` defaults to localhost (`127.0.0.1`) with `share=False` hardcoded to prevent accidental public tunnels.
-   - The Google Cloud Run container (`cloud/gcp/Dockerfile`) executes as a non-root user (`appuser`, UID `10001`) with `allowPrivilegeEscalation: false`.
+1. **Server-Locked Multi-Tenant Isolation (`TenantScope` & Anti-IDOR)**
+   - Every method on `RestaurantStore` (`store/base.py`, `store/sqlite_store.py`) requires a server-constructed `TenantScope`.
+   - Mode 1 (`discovery`) queries `WHERE is_public = 1`; Mode 2 (`brand`) queries strictly `WHERE tenant_id = ?`.
+   - Cross-tenant `GET /api/v1/venues/{id}`, menu, allergen, private dining, and reservation confirmations return **`404 Not Found`** (anti-IDOR).
+   - In `DEPLOYMENT_MODE=brand`, all requests are server-locked to `BRAND_TENANT_ID`; any conflicting header, route, or client-supplied `tenant_id` is rejected with **`403 Forbidden`**.
+2. **100% Parameterized SQL & Deterministic Allergen Safety**
+   - Every SQLite query uses `?` bind parameters — zero string interpolation in SQL values. FTS5 search terms are tokenized and quoted to prevent operator injection.
+   - `check_allergen_matrix()` performs a `LEFT JOIN` over `menu_items` and `allergen_matrix`: missing or `'unknown'` allergen entries are **never** coerced to `'safe'` and always include the tenant `allergen_disclaimer`.
+3. **Brand Mode Competitor-Leak Firewall (`CompetitorLeakGuard`)**
+   - Word-boundary regexes compiled from `store.get_competitor_names_for_scope(scope)` sanitize generated Brand Mode responses **before** SSE tokens are released, enforcing `0.0%` competitor leakage even under prompt-injection attempts.
+4. **2-Phase Human-in-the-Loop (HITL) Reservations (`BookingService`)**
+   - Chat requests never auto-confirm bookings; they emit `event: elicitation` with a 10-minute `status='draft'` hold and an **HMAC-SHA256 signed `confirmation_token`** verified via `hmac.compare_digest()`.
+   - Confirmations enforce sub-second TTL expiry (`409`), tamper rejection (`403`), tenant matching (`404`), and `idempotency_key` replay deduplication. Only SHA-256 token hashes are persisted in SQLite.
+5. **Zero-`innerHTML` Frontend & Strict CSP Headers**
+   - `web/app.js` constructs 100% of DOM nodes via `document.createElement()`, `.textContent`, and SVG `createElementNS()` — strictly zero `.innerHTML`, `.outerHTML`, `insertAdjacentHTML`, or `document.write`.
+   - `api.py` attaches `Content-Security-Policy` (`object-src 'none'; frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, and `Referrer-Policy: no-referrer` on all HTTP responses.
+6. **Outbound SSRF URL Guard (`validate_provider_url`)**
+   - Validates outbound provider URLs (`http`/`https` only), rejecting embedded credentials, cloud metadata endpoints (`169.254.169.254`, `metadata.google.internal`, `fd00:*`), link-local/ULA/reserved IPs, and non-HTTP schemes.
+7. **Subprocess Credential Scrubbing & Path Containment**
+   - `client.py`, `app.py`, and `scripts/smoke_test.py` spawn `server.py` over stdio with `build_scrubbed_env()` (zero API keys forwarded) and pure stderr logging.
+   - `data_loader.safe_resolve_path()` enforces canonical containment inside `PROJECT_ROOT/data` with a 5 MB read-only cap.
+8. **Non-Root Slim Cloud Run Container**
+   - `cloud/gcp/Dockerfile` runs as non-root `appuser` (UID `10001`) with `allowPrivilegeEscalation: false`, `maxScale: "2"`, and `/healthz` probes.
 
 ## Supported Versions
 
 | Version | Supported |
 | ------- | --------- |
-| 1.0.x   | Yes       |
+| 2.0.x   | Yes       |
+| 1.0.x   | Security fixes only |
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Connoisseur AI:
-
 1. **Do not** open a public GitHub issue with exploit details or exposed credentials.
-2. Use GitHub's **Private Vulnerability Reporting** ("Report a vulnerability" under the repository Security tab) or contact the maintainer directly.
-3. Include a clear description of the issue, reproduction steps, affected files, and any suggested mitigation.
-
-We aim to acknowledge reports within 48 hours and publish verified patches promptly.
+2. Use GitHub's **Private Vulnerability Reporting** under the repository Security tab or contact the maintainer directly.
+3. Include reproduction steps, affected paths, and suggested mitigation. We target 48-hour acknowledgement.

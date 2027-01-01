@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connoisseur AI — Editorial Dining Concierge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- ZONE 1: Executive Top Bar & Zero-LLM Instant Filter Bar -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-monogram" id="brandMonogram" aria-hidden="true">C</div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <h1 id="brandTitle" class="brand-title">Connoisseur AI</h1>
+            <span id="modeBadge" class="mode-badge mode-discovery">Full Agent Discovery</span>
+          </div>
+          <p id="brandTagline" class="brand-tagline">
+            Curated California Culinary Discovery &amp; Vibe Concierge
+          </p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="liveStatusPill" class="status-pill" title="Live backend status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="liveStatusText">Connecting…</span>
+        </div>
+
+        <label id="modeSwitcherWrap" class="switcher-wrap" for="tenantSwitcher">
+          <span class="switcher-label">Experience</span>
+          <select id="tenantSwitcher" class="tenant-select" aria-label="Switch dining experience">
+            <option value="public-discovery">Connoisseur AI — Discovery</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="filter-bar" aria-label="Instant Zero-LLM Venue Filters">
+      <div class="filter-group">
+        <span class="filter-label">Price</span>
+        <div class="chip-row" id="priceChips" role="group" aria-label="Price tier filters">
+          <button type="button" class="filter-chip" data-price="$">$</button>
+          <button type="button" class="filter-chip" data-price="$$">$$</button>
+          <button type="button" class="filter-chip" data-price="$$$">$$$</button>
+          <button type="button" class="filter-chip" data-price="$$$$">$$$$</button>
+        </div>
+      </div>
+
+      <div class="filter-divider" aria-hidden="true"></div>
+
+      <div class="filter-group">
+        <span class="filter-label">Dietary</span>
+        <div class="chip-row" id="dietaryChips" role="group" aria-label="Dietary filters">
+          <button type="button" class="filter-chip" data-dietary="vegan">Vegan</button>
+          <button type="button" class="filter-chip" data-dietary="vegetarian">Vegetarian</button>
+          <button type="button" class="filter-chip" data-dietary="gluten_free">Gluten-Free</button>
+        </div>
+      </div>
+
+      <div class="filter-divider" aria-hidden="true"></div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="regionSelect">Region</label>
+        <select id="regionSelect" class="region-select">
+          <option value="">All Regions</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" id="resetFiltersBtn" class="reset-btn">Reset</button>
+        <span id="filterSpeedBadge" class="speed-badge">Zero-LLM · Instant</span>
+      </div>
+    </section>
+
+    <!-- Mobile Pane Switcher -->
+    <nav class="mobile-tabs" aria-label="Mobile view switcher">
+      <button type="button" class="mobile-tab active" data-mobile-pane="chat">Concierge</button>
+      <button type="button" class="mobile-tab" data-mobile-pane="explore">Venues &amp; Map</button>
+    </nav>
+
+    <!-- Main 2-Column Split Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- ZONE 2: Left Pane (40%) Editorial Concierge Chat -->
+      <section class="pane-chat" id="paneChat" aria-label="Editorial Concierge Chat">
+        <div class="pane-header">
+          <div>
+            <h2 class="pane-heading">Editorial Concierge</h2>
+            <p class="pane-sub" id="conciergeSub">Grounded SQLite hybrid search + real-time streaming</p>
+          </div>
+          <button type="button" id="newChatBtn" class="ghost-btn">New Thread</button>
+        </div>
+
+        <div id="appliedFiltersBar" class="applied-bar hidden" aria-live="polite"></div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <!-- Populated safely via DOM methods in app.js -->
+        </div>
+
+        <form id="chatForm" class="chat-composer" autocomplete="off">
+          <input
+            id="chatInput"
+            type="text"
+            class="chat-input"
+            maxlength="2000"
+            placeholder="Ask for a vibe, allergen check, private dining, or table hold…"
+            aria-label="Message Connoisseur AI concierge"
+          />
+          <button type="submit" id="chatSendBtn" class="primary-btn">Send</button>
+        </form>
+      </section>
+
+      <!-- ZONE 3: Right Pane (60%) Visual Venue Cards + Interactive Map -->
+      <section class="pane-explore" id="paneExplore" aria-label="Visual Venues and Interactive Map">
+        <div class="explore-toolbar">
+          <div class="explore-meta">
+            <h2 class="pane-heading" id="exploreHeading">Curated Venues</h2>
+            <span id="venueCountBadge" class="count-badge">0 venues</span>
+          </div>
+
+          <div class="explore-controls">
+            <select id="sortSelect" class="sort-select" aria-label="Sort venues">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="price_asc">Sort: Price Low–High</option>
+              <option value="price_desc">Sort: Price High–Low</option>
+            </select>
+
+            <div class="segmented" role="group" aria-label="Layout mode">
+              <button type="button" class="seg-btn active" data-view="split">Split</button>
+              <button type="button" class="seg-btn" data-view="cards">Cards</button>
+              <button type="button" class="seg-btn" data-view="map">Map</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="exploreBody" class="explore-body view-split">
+          <!-- Interactive Map Container -->
+          <div id="mapWrap" class="map-wrap">
+            <div id="leafletMap" class="leaflet-canvas" role="region" aria-label="California dining map"></div>
+            <div id="offlineMapFallback" class="offline-map hidden" aria-label="Interactive California coordinate map"></div>
+            <div id="mapBanner" class="map-banner hidden"></div>
+          </div>
+
+          <!-- Rich Venue Cards Grid -->
+          <div id="cardsGrid" class="cards-grid" aria-live="polite">
+            <!-- Populated safely via DOM methods in app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Details, Menu, Allergen Matrix & Private Dining Drawer -->
+  <div id="drawerBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <aside id="detailDrawer" class="detail-drawer hidden" role="dialog" aria-modal="true" aria-label="Venue details and menu">
+    <div class="drawer-header">
+      <div>
+        <p id="drawerEyebrow" class="drawer-eyebrow"></p>
+        <h2 id="drawerTitle" class="drawer-title"></h2>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="icon-close-btn" aria-label="Close details drawer">×</button>
+    </div>
+    <div id="drawerContent" class="drawer-content"></div>
+    <div class="drawer-footer">
+      <button type="button" id="drawerReserveBtn" class="primary-btn full-width">Reserve a Table</button>
+    </div>
+  </aside>
+
+  <!-- 2-Phase HITL Reservation Modal -->
+  <div id="modalBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <div id="bookingModal" class="booking-modal hidden" role="dialog" aria-modal="true" aria-label="Reserve a table">
+    <div class="modal-header">
+      <div>
+        <p class="drawer-eyebrow">Human-in-the-Loop Table Hold</p>
+        <h2 id="modalTitle" class="drawer-title">Reserve Table</h2>
+      </div>
+      <button type="button" id="closeModalBtn" class="icon-close-btn" aria-label="Close booking modal">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

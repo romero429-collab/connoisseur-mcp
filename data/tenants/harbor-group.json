@@ -1,0 +1,430 @@
+{
+  "tenant_id": "harbor_group",
+  "slug": "harbor-group",
+  "name": "Harbor & Hearth Hospitality",
+  "mode": "brand",
+  "data_provenance": "demo_seeded",
+  "theme": {
+    "primary": "#102A43",
+    "secondary": "#1F4E5F",
+    "accent": "#C59B43",
+    "surface": "#F7F3EB",
+    "text": "#102A43",
+    "font_display": "Cormorant Garamond",
+    "font_body": "Plus Jakarta Sans",
+    "tagline": "Wood-Fired California Coastal Dining Across Santa Monica, Carmel Cove & La Jolla"
+  },
+  "persona": "Polished, gracious hospitality concierge representing Harbor & Hearth Hospitality across our Santa Monica, Carmel Cove, and La Jolla dining rooms. Assist exclusively with Harbor & Hearth venues, menus, allergen matrix, private dining, specials, and reservations.",
+  "off_brand_refusal": "I am the dedicated concierge for Harbor & Hearth Hospitality, so I only assist with our Santa Monica, Carmel Cove, and La Jolla coastal restaurants. I would be delighted to help you explore our wood-fired menus, allergen guide, private dining spaces, or reserve a table with us.",
+  "policies": {
+    "cancellation": "Complimentary cancellation up to 24 hours prior to your reservation; $35 per guest fee for cancellations within 24 hours or no-shows.",
+    "dress_code": "Coastal smart casual; collared shirts or elevated resort attire welcomed in the main dining room.",
+    "corkage": "$45 per 750ml bottle (limit two bottles per table); one corkage fee waived with each bottle purchased from our cellar list.",
+    "max_online_party_size": 8,
+    "private_dining_email": "events@harborandhearth.example",
+    "service_charge": "A 20% service charge applies to parties of 6 or more."
+  },
+  "allergen_disclaimer": "Harbor & Hearth kitchens actively handle shellfish, tree nuts, gluten, dairy, soy, egg, and sesame. Items marked 'safe' can be prepared allergen-free upon guest alert, 'trace_risk' indicates shared grill or fryer lines, and 'unknown' requires direct chef verification before ordering.",
+  "specials": [
+    {
+      "title": "Golden Hour Raw Bar Flight",
+      "schedule": "Daily 4:30 PM - 6:00 PM (Patio & Bar)",
+      "description": "Half-dozen Morro Bay oysters, local yellowtail crudo, and chilled Santa Barbara spot prawn with grower Champagne by the glass.",
+      "price_usd": 48
+    },
+    {
+      "title": "Wednesday Coastal Sommelier Pairing",
+      "schedule": "Wednesdays all evening",
+      "description": "Three-course live-fire tasting paired with cool-climate Sta. Rita Hills and Anderson Valley selections.",
+      "price_usd": 115
+    },
+    {
+      "title": "Sunday Wood-Fired Cioppino Supper",
+      "schedule": "Sundays 5:00 PM - 9:00 PM",
+      "description": "Family-style Dungeness crab, mussels, wild halibut, charred sourdough, and Meyer lemon aioli.",
+      "price_usd": 74
+    }
+  ],
+  "locations": [
+    {
+      "id": "harbor-santa-monica",
+      "name": "Harbor & Hearth — Santa Monica",
+      "city": "Santa Monica",
+      "region": "Los Angeles",
+      "neighborhood": "Ocean Avenue",
+      "lat": 34.0145,
+      "lng": -118.4962,
+      "cuisine": "Wood-Fired Coastal California",
+      "price_tier": "$$$",
+      "rating": 4.8,
+      "vibes": [
+        "coastal",
+        "oceanfront",
+        "sunset",
+        "wood-fired",
+        "romantic",
+        "patio"
+      ],
+      "signature_dishes": [
+        "White Oak-Grilled Local Halibut",
+        "Morro Bay Oyster Plateau",
+        "Charred Heirloom Squash with Preserved Lemon"
+      ],
+      "dietary_options": [
+        "gluten_free",
+        "pescatarian",
+        "vegetarian",
+        "dairy_free"
+      ],
+      "hours": "Daily 4:30 PM - 10:30 PM",
+      "description": "Sun-washed Ocean Avenue coastal dining room featuring an open white-oak hearth, breezy Pacific terrace, and sustainable Southern California day-boat seafood.",
+      "booking_policy": "Online bookings for up to 8 guests; 24-hour cancellation window ($35/guest late fee); sunset patio requests accommodated as available.",
+      "narrative_text": "Overlooking Santa Monica's palm-lined bluffs along Ocean Avenue, Harbor & Hearth — Santa Monica pairs crackling California white-oak embers with salt-kissed Pacific breezes. Floor-to-ceiling teak doors open onto a lantern-lit oceanfront patio where guests gather at sunset for chilled Morro Bay oysters, hearth-roasted halibut, and cool-climate coastal pinot noir.",
+      "menu_items": [
+        {
+          "id": "hh-sm-halibut",
+          "name": "White Oak-Grilled Local Halibut",
+          "category": "Wood-Fired Mains",
+          "description": "Wild Pacific halibut roasted over California white oak with fennel pollen, charred baby leek, and Meyer lemon olive oil.",
+          "price_usd": 46,
+          "dietary_tags": ["gluten_free", "dairy_free", "pescatarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Prepared on dedicated clean fish grates."},
+            "nuts": {"status": "safe", "notes": "No tree nuts or peanuts in recipe."},
+            "shellfish": {"status": "trace_risk", "notes": "Wood-fire hearth also grills prawns during service."},
+            "dairy": {"status": "safe", "notes": "Finished with estate olive oil only."},
+            "soy": {"status": "safe", "notes": "Soy-free preparation."},
+            "egg": {"status": "safe", "notes": "Egg-free preparation."},
+            "sesame": {"status": "safe", "notes": "Sesame-free preparation."}
+          }
+        },
+        {
+          "id": "hh-sm-oysters",
+          "name": "Morro Bay Oyster Plateau",
+          "category": "Raw Bar",
+          "description": "Twelve chilled Pacific oysters with champagne shallot mignonette, shaved horseradish, and charred citrus.",
+          "price_usd": 42,
+          "dietary_tags": ["gluten_free", "dairy_free", "pescatarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Served without crackers on request."},
+            "nuts": {"status": "safe", "notes": "No nuts used at raw bar."},
+            "shellfish": {"status": "contains", "notes": "Contains bivalve molluscan shellfish."},
+            "dairy": {"status": "safe", "notes": "No dairy ingredients."},
+            "soy": {"status": "safe", "notes": "No soy ingredients."},
+            "egg": {"status": "safe", "notes": "No egg ingredients."},
+            "sesame": {"status": "safe", "notes": "No sesame ingredients."}
+          }
+        },
+        {
+          "id": "hh-sm-squash",
+          "name": "Charred Heirloom Squash with Preserved Lemon",
+          "category": "Starters",
+          "description": "Ember-roasted honeynut squash, whipped almond ricotta, crispy sage, and toasted pepitas.",
+          "price_usd": 22,
+          "dietary_tags": ["vegetarian", "vegan", "gluten_free", "dairy_free"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Naturally gluten-free."},
+            "nuts": {"status": "contains", "notes": "Contains house-cultured almond ricotta."},
+            "shellfish": {"status": "safe", "notes": "Prepared on vegetable station."},
+            "dairy": {"status": "safe", "notes": "Plant-based almond ricotta; zero dairy."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "trace_risk", "notes": "Toasted seeds processed on shared dry-spice station."}
+          }
+        },
+        {
+          "id": "hh-sm-brioche-tart",
+          "name": "Warm Meyer Lemon & Pine Nut Tart",
+          "category": "Desserts",
+          "description": "Flaky butter pastry filled with Santa Barbara Meyer lemon curd and toasted pine nut praline.",
+          "price_usd": 16,
+          "dietary_tags": ["vegetarian"],
+          "is_signature": false,
+          "allergens": {
+            "gluten": {"status": "contains", "notes": "Wheat pastry crust."},
+            "nuts": {"status": "contains", "notes": "Contains toasted pine nuts."},
+            "shellfish": {"status": "safe", "notes": "Pastry station is shellfish-free."},
+            "dairy": {"status": "contains", "notes": "Contains cultured butter and cream."},
+            "soy": {"status": "safe", "notes": "No soy lecithin."},
+            "egg": {"status": "contains", "notes": "Contains pasture-raised egg yolks."},
+            "sesame": {"status": "safe", "notes": "Sesame-free pastry kitchen."}
+          }
+        },
+        {
+          "id": "hh-sm-market-glaze",
+          "name": "Chef's Rotating Market Catch with Coastal Miso Glaze",
+          "category": "Wood-Fired Mains",
+          "description": "Daily dockside catch brushed with small-batch fermented seasonal glaze and charred coastal greens.",
+          "price_usd": 52,
+          "dietary_tags": ["pescatarian"],
+          "is_signature": false,
+          "allergens": {
+            "gluten": {"status": "unknown", "notes": "Small-batch fermented glaze varies by artisan supplier; chef verification required."},
+            "nuts": {"status": "safe", "notes": "No nuts in glaze or garnish."},
+            "shellfish": {"status": "trace_risk", "notes": "Shared wood-fire seafood grill."},
+            "dairy": {"status": "safe", "notes": "Dairy-free glaze."},
+            "soy": {"status": "contains", "notes": "Fermented miso base contains soy."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "unknown", "notes": "Rotating finishing oil may vary daily; confirm with kitchen."}
+          }
+        }
+      ],
+      "private_dining_rooms": [
+        {
+          "id": "pdr-hh-sm-terrace",
+          "name": "The Pacific Lantern Terrace",
+          "min_guests": 12,
+          "max_guests": 36,
+          "min_spend_usd": 4500,
+          "av_capabilities": ["Dedicated wireless microphone", "Built-in coastal acoustic speakers", "Private sunset lighting presets"],
+          "rules": "25% deposit required to hold date; finalized menu and allergen roster due 7 days prior; acoustic music only after 9:30 PM.",
+          "description": "Glass-enclosed oceanfront conservatory with retractable teak walls overlooking Santa Monica Bay."
+        }
+      ],
+      "review": {
+        "rating": 4.8,
+        "critic_summary": "Effortless Santa Monica coastal polish—live-fire Pacific seafood and golden-hour views executed with genuine hospitality.",
+        "atmosphere_notes": "Warm teak beams, ocean breeze through wide glass sliders, and a glowing white-oak hearth.",
+        "must_order": ["White Oak-Grilled Local Halibut", "Morro Bay Oyster Plateau"],
+        "best_for": ["sunset date nights", "oceanfront client dinners", "coastal raw bar lovers"],
+        "augmented_insights": "Reserve a 5:30 PM terrace table for unobstructed sunset views over the pier and half-price grower Champagne pours during Golden Hour.",
+        "diner_highlights": [
+          "The white-oak halibut had the crispiest skin on the Westside.",
+          "Staff handled our gluten and shellfish allergies with impressive care."
+        ]
+      }
+    },
+    {
+      "id": "harbor-carmel-cove",
+      "name": "Harbor & Hearth — Carmel Cove",
+      "city": "Carmel-by-the-Sea",
+      "region": "Carmel",
+      "neighborhood": "Scenic Road Bluff",
+      "lat": 36.5518,
+      "lng": -121.9284,
+      "cuisine": "Coastal California Hearth Tasting",
+      "price_tier": "$$$$",
+      "rating": 4.9,
+      "vibes": [
+        "coastal",
+        "intimate",
+        "candlelit",
+        "cliffside",
+        "romantic",
+        "fireplace"
+      ],
+      "signature_dishes": [
+        "Monterey Bay Black Cod in Seaweed Butter",
+        "Hearth-Roasted Petaluma Duck with Blackberries",
+        "Wild Chanterelle & Sourdough Agnolotti"
+      ],
+      "dietary_options": [
+        "gluten_free",
+        "pescatarian",
+        "vegetarian"
+      ],
+      "hours": "Wed-Sun 5:00 PM - 9:30 PM",
+      "description": "Candlelit bluffside sanctuary above Carmel Cove pairing a stone fireplace, deep Central Coast cellar, and wood-fired Monterey Bay tasting courses.",
+      "booking_policy": "Credit card hold required; 24-hour cancellation window; parties over 8 hosted via our Private Dining team.",
+      "narrative_text": "Tucked among cypress trees above Carmel Cove, Harbor & Hearth — Carmel Cove glows with hearth light, hand-troweled stone walls, and misty ocean air. Intimate candlelit tables showcase Monterey Bay black cod, local chanterelles, and cellar-aged Santa Lucia Highlands pinot noir.",
+      "menu_items": [
+        {
+          "id": "hh-cc-black-cod",
+          "name": "Monterey Bay Black Cod in Seaweed Butter",
+          "category": "Wood-Fired Mains",
+          "description": "Line-caught Monterey black cod basted in cultured kelp butter with baby turnips and smoked trout roe.",
+          "price_usd": 54,
+          "dietary_tags": ["gluten_free", "pescatarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Gluten-free preparation."},
+            "nuts": {"status": "safe", "notes": "Tree-nut and peanut free."},
+            "shellfish": {"status": "safe", "notes": "Pan-roasted on dedicated butter-baste range away from shellfish."},
+            "dairy": {"status": "contains", "notes": "Basted in cultured seaweed butter."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "hh-cc-agnolotti",
+          "name": "Wild Chanterelle & Sourdough Agnolotti",
+          "category": "Starters",
+          "description": "Handmade pasta filled with foraged Big Sur chanterelles, aged sheep milk ricotta, and brown butter.",
+          "price_usd": 29,
+          "dietary_tags": ["vegetarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "contains", "notes": "Contains heritage wheat pasta dough."},
+            "nuts": {"status": "trace_risk", "notes": "Pasta bench also rolls hazelnut-filled seasonal ravioli."},
+            "shellfish": {"status": "safe", "notes": "Shellfish-free pasta station."},
+            "dairy": {"status": "contains", "notes": "Contains sheep milk ricotta and brown butter."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "contains", "notes": "Egg-yolk pasta dough."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "hh-cc-foraged-broth",
+          "name": "Foraged Coastal Kelp & Mushroom Consomme",
+          "category": "Starters",
+          "description": "Clarified cypress-smoked mushroom broth infused with daily harvested tidepool botanicals.",
+          "price_usd": 21,
+          "dietary_tags": ["vegetarian", "vegan", "gluten_free", "dairy_free"],
+          "is_signature": false,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Gluten-free broth."},
+            "nuts": {"status": "safe", "notes": "Nut-free."},
+            "shellfish": {"status": "unknown", "notes": "Wild-harvested tidepool seaweeds may carry uncertified marine crustacean trace; confirm with chef."},
+            "dairy": {"status": "safe", "notes": "Dairy-free."},
+            "soy": {"status": "safe", "notes": "Seasoned with sea salt only."},
+            "egg": {"status": "safe", "notes": "Clarified via agar, not egg white."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        }
+      ],
+      "private_dining_rooms": [
+        {
+          "id": "pdr-hh-cc-cellar",
+          "name": "The Cypress Stone Cellar",
+          "min_guests": 8,
+          "max_guests": 18,
+          "min_spend_usd": 3800,
+          "av_capabilities": ["Concealed 65-inch 4K display", "Independent Sonos audio zone"],
+          "rules": "Dedicated sommelier included; single curated tasting menu for parties of 10+; 7-day cancellation policy for private events.",
+          "description": "Candlelit limestone wine vault lined with 1,400 Monterey and Burgundy selections around a single reclaimed redwood table."
+        }
+      ],
+      "review": {
+        "rating": 4.9,
+        "critic_summary": "Harbor & Hearth's flagship coastal jewel—intimate hearth cooking and Monterey cellar depth framed by cypress fog.",
+        "atmosphere_notes": "Crackling stone fireplace, linen-draped tables, and hushed bluffside serenity.",
+        "must_order": ["Monterey Bay Black Cod in Seaweed Butter", "Wild Chanterelle & Sourdough Agnolotti"],
+        "best_for": ["romantic coastal weekends", "anniversary tastings", "private cellar dinners"],
+        "augmented_insights": "Ask for a hearthside banquette in winter or book The Cypress Stone Cellar for intimate wine-collector gatherings.",
+        "diner_highlights": [
+          "The seaweed-butter black cod is unforgettable.",
+          "Warm, attentive service that makes Carmel feel like home."
+        ]
+      }
+    },
+    {
+      "id": "harbor-la-jolla",
+      "name": "Harbor & Hearth — La Jolla",
+      "city": "La Jolla",
+      "region": "San Diego",
+      "neighborhood": "La Jolla Cove",
+      "lat": 32.8498,
+      "lng": -117.2724,
+      "cuisine": "Baja-Coastal California Seafood",
+      "price_tier": "$$$",
+      "rating": 4.7,
+      "vibes": [
+        "coastal",
+        "breezy",
+        "terrace",
+        "sunset",
+        "celebratory",
+        "seaside"
+      ],
+      "signature_dishes": [
+        "Baja Yellowtail Crudo with Blood Orange",
+        "Wood-Roasted Spiny Lobster with Garlic Herb Butter",
+        "Ember-Charred Broccolini & Avocado Salad"
+      ],
+      "dietary_options": [
+        "gluten_free",
+        "pescatarian",
+        "vegetarian",
+        "dairy_free"
+      ],
+      "hours": "Daily 11:30 AM - 10:00 PM",
+      "description": "Sunlit La Jolla Cove terrace celebrating bright Baja-influenced coastal seafood, citrus crudos, and wood-roasted local lobster over ocean views.",
+      "booking_policy": "Online bookings up to 8 guests; midday walk-ins welcome on the lower bar terrace; 24-hour cancellation window.",
+      "narrative_text": "Perched above the turquoise coves of La Jolla, Harbor & Hearth — La Jolla blends bright San Diego sunshine with Baja-inspired live-fire seafood. Breezy coastal terraces invite celebratory lunches and golden-hour dinners built around local yellowtail crudo, wood-roasted spiny lobster, and crisp Valle de Guadalupe whites.",
+      "menu_items": [
+        {
+          "id": "hh-lj-crudo",
+          "name": "Baja Yellowtail Crudo with Blood Orange",
+          "category": "Raw Bar",
+          "description": "Line-caught local yellowtail dressed with blood orange supremes, serrano chili, avocado oil, and flaky sea salt.",
+          "price_usd": 26,
+          "dietary_tags": ["gluten_free", "dairy_free", "pescatarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Gluten-free raw bar preparation."},
+            "nuts": {"status": "safe", "notes": "Nut-free."},
+            "shellfish": {"status": "trace_risk", "notes": "Sliced on raw bar line that also prepares oysters and spot prawns."},
+            "dairy": {"status": "safe", "notes": "Dairy-free."},
+            "soy": {"status": "safe", "notes": "Citrus-only dressing, no soy sauce."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "hh-lj-lobster",
+          "name": "Wood-Roasted Spiny Lobster with Garlic Herb Butter",
+          "category": "Wood-Fired Mains",
+          "description": "Split California spiny lobster blistered over oak embers with charred lime and tarragon butter.",
+          "price_usd": 64,
+          "dietary_tags": ["gluten_free", "pescatarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Gluten-free."},
+            "nuts": {"status": "safe", "notes": "Nut-free."},
+            "shellfish": {"status": "contains", "notes": "Contains crustacean shellfish (spiny lobster)."},
+            "dairy": {"status": "contains", "notes": "Finished with herb butter (olive oil swap available on request)."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "hh-lj-broccolini",
+          "name": "Ember-Charred Broccolini & Avocado Salad",
+          "category": "Sides",
+          "description": "Wood-charred broccolini, local Haas avocado, pickled red onion, and toasted sesame-lime vinaigrette.",
+          "price_usd": 19,
+          "dietary_tags": ["vegetarian", "vegan", "gluten_free", "dairy_free"],
+          "is_signature": false,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Naturally gluten-free."},
+            "nuts": {"status": "safe", "notes": "Nut-free."},
+            "shellfish": {"status": "safe", "notes": "Prepared on dedicated produce hearth."},
+            "dairy": {"status": "safe", "notes": "Dairy-free."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "contains", "notes": "Contains toasted sesame oil and seeds."}
+          }
+        }
+      ],
+      "private_dining_rooms": [
+        {
+          "id": "pdr-hh-lj-cove",
+          "name": "The Cove Overlook Salon",
+          "min_guests": 14,
+          "max_guests": 42,
+          "min_spend_usd": 5200,
+          "av_capabilities": ["Retractable projection screen", "Wireless lapel & handheld mics", "Private cocktail bar"],
+          "rules": "Valet validation available for group events; custom printed menus included; outside cakes incur $6/guest plating fee.",
+          "description": "Sunlit second-floor oceanfront salon with wraparound balcony overlooking La Jolla Cove."
+        }
+      ],
+      "review": {
+        "rating": 4.7,
+        "critic_summary": "Bright, breezy La Jolla Cove dining where pristine Baja-coast crudos meet crisp San Diego hospitality.",
+        "atmosphere_notes": "Airy whitewashed limestone, ocean-view balconies, and upbeat sunset energy.",
+        "must_order": ["Baja Yellowtail Crudo with Blood Orange", "Wood-Roasted Spiny Lobster"],
+        "best_for": ["celebratory lunches", "San Diego coastal dinners", "private oceanfront receptions"],
+        "augmented_insights": "Pair the yellowtail crudo with a crisp Baja Sauvignon Blanc and book an upper balcony table an hour before dusk.",
+        "diner_highlights": [
+          "The freshest yellowtail crudo in La Jolla.",
+          "Seamless private dinner hosting for our family milestone."
+        ]
+      }
+    }
+  ]
+}

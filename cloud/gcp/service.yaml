@@ -1,4 +1,4 @@
-# Declarative Knative Cloud Run Service Manifest for Connoisseur AI
+# Declarative Knative Cloud Run Service Manifest for Connoisseur AI V2
 # Replace PROJECT_ID and REGION placeholders before applying with:
 #   gcloud run services replace cloud/gcp/service.yaml --region=us-central1
 apiVersion: serving.knative.dev/v1
@@ -7,17 +7,17 @@ metadata:
   name: connoisseur-ai
   labels:
     app.kubernetes.io/name: connoisseur-ai
-    app.kubernetes.io/component: restaurant-concierge
+    app.kubernetes.io/component: restaurant-concierge-v2
     cloud.googleapis.com/location: REGION
   annotations:
     run.googleapis.com/ingress: all
-    run.googleapis.com/description: "Connoisseur AI Restaurant Concierge & MCP Platform"
+    run.googleapis.com/description: "Connoisseur AI V2 Dual-Mode Restaurant Concierge & MCP 2.0 Platform"
 spec:
   template:
     metadata:
       annotations:
         autoscaling.knative.dev/minScale: "0"
-        autoscaling.knative.dev/maxScale: "5"
+        autoscaling.knative.dev/maxScale: "2"
         run.googleapis.com/cpu-throttling: "true"
         run.googleapis.com/startup-cpu-boost: "true"
         run.googleapis.com/execution-environment: gen2
@@ -39,32 +39,41 @@ spec:
               cpu: "1"
               memory: 1Gi
           env:
-            - name: GRADIO_SERVER_NAME
+            - name: HOST
               value: "0.0.0.0"
+            - name: CONNOISSEUR_DB_PATH
+              value: "/tmp/connoisseur.db"
             - name: LLM_PROVIDER
               value: "auto"
-            # Uncomment the Secret Manager references below for live LLM providers:
+            - name: DEPLOYMENT_MODE
+              value: "discovery"
+            # Uncomment Secret Manager bindings below for live LLM & persistent HMAC signing:
+            # - name: GEMINI_API_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: connoisseur-gemini-key
+            #       key: latest
             # - name: ANTHROPIC_API_KEY
             #   valueFrom:
             #     secretKeyRef:
             #       name: connoisseur-anthropic-key
             #       key: latest
-            # - name: OPENAI_API_KEY
+            # - name: BOOKING_SIGNING_SECRET
             #   valueFrom:
             #     secretKeyRef:
-            #       name: connoisseur-openai-key
+            #       name: connoisseur-booking-secret
             #       key: latest
           startupProbe:
             httpGet:
-              path: /
+              path: /healthz
               port: 8080
-            initialDelaySeconds: 5
+            initialDelaySeconds: 3
             periodSeconds: 5
             timeoutSeconds: 3
             failureThreshold: 12
           livenessProbe:
             httpGet:
-              path: /
+              path: /healthz
               port: 8080
             periodSeconds: 30
             timeoutSeconds: 5

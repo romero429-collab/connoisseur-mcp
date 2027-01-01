@@ -1,10 +1,15 @@
 [
   {
+    "id": "benu-sf",
     "name": "Benu",
     "city": "San Francisco",
     "region": "Bay Area",
+    "neighborhood": "SoMa",
+    "lat": 37.7854,
+    "lng": -122.399,
     "cuisine": "Contemporary Asian-American Fine Dining",
     "price_tier": "$$$$",
+    "rating": 4.9,
     "vibes": [
       "minimalist",
       "contemplative",
@@ -18,15 +23,25 @@
       "Lobster Coral Xiao Long Bao",
       "Shark Fin Soup Reimagined with Dungeness Crab"
     ],
+    "dietary_options": [
+      "pescatarian"
+    ],
     "hours": "Tue-Sat 5:30 PM - 9:00 PM",
-    "description": "Three-Michelin-star SoMa courtyard tasting menu blending Korean, Cantonese, and French precision inside a hushed, minimalist dining room."
+    "description": "Three-Michelin-star SoMa courtyard tasting menu blending Korean, Cantonese, and French precision inside a hushed, minimalist dining room.",
+    "booking_policy": "Prepaid reservations release on the first of each month; 72-hour cancellation notice required; smart elegant attire.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "singlethread-healdsburg",
     "name": "SingleThread",
     "city": "Healdsburg",
     "region": "Napa/Sonoma",
+    "neighborhood": "Downtown Healdsburg",
+    "lat": 38.6119,
+    "lng": -122.8705,
     "cuisine": "Farm-to-Table Kaiseki",
     "price_tier": "$$$$",
+    "rating": 4.9,
     "vibes": [
       "romantic",
       "wine country",
@@ -40,15 +55,27 @@
       "Sonoma Duck Roasted over Madrone",
       "Donabe Smoked Black Cod"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "pescatarian",
+      "gluten_free"
+    ],
     "hours": "Wed-Sun 4:30 PM - 9:00 PM",
-    "description": "Three-Michelin-star Sonoma inn and restaurant marrying Japanese omotenashi hospitality with produce from its own 24-acre Dry Creek Valley farm."
+    "description": "Three-Michelin-star Sonoma inn and restaurant marrying Japanese omotenashi hospitality with produce from its own 24-acre Dry Creek Valley farm.",
+    "booking_policy": "Prepaid reservations release monthly; vegetarian, pescatarian, and gluten-free tasting menus available with 72 hours advance notice.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "chez-panisse-berkeley",
     "name": "Chez Panisse",
     "city": "Berkeley",
     "region": "East Bay",
+    "neighborhood": "North Berkeley",
+    "lat": 37.8796,
+    "lng": -122.269,
     "cuisine": "California Farm-to-Table",
     "price_tier": "$$$",
+    "rating": 4.7,
     "vibes": [
       "rustic",
       "warm",
@@ -62,15 +89,26 @@
       "Wood-Fired Calzone with Sonoma Goat Cheese",
       "Baked Fig Leaf-Wrapped Halibut"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "gluten_free"
+    ],
     "hours": "Tue-Sat 5:00 PM - 9:30 PM",
-    "description": "Alice Waters's iconic Berkeley pioneer celebrating peak-season Bay Area ingredients in a redwood-shingled Arts-and-Crafts dining room and lively upstairs cafe."
+    "description": "Alice Waters's iconic Berkeley pioneer celebrating peak-season Bay Area ingredients in a redwood-shingled Arts-and-Crafts dining room and lively upstairs cafe.",
+    "booking_policy": "Downstairs dining room reservations open 30 days ahead; 48-hour cancellation policy; upstairs cafe accepts both bookings and walk-ins.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "nopa-sf",
     "name": "Nopa",
     "city": "San Francisco",
     "region": "Bay Area",
+    "neighborhood": "Alamo Square",
+    "lat": 37.7748,
+    "lng": -122.4375,
     "cuisine": "Urban California Bistro",
     "price_tier": "$$$",
+    "rating": 4.7,
     "vibes": [
       "energetic",
       "late-night",
@@ -84,15 +122,26 @@
       "Custard French Toast (Brunch)",
       "Baked White Beans with Feta and Oregano"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "gluten_free"
+    ],
     "hours": "Daily 5:00 PM - 1:00 AM",
-    "description": "High-energy Alamo Square neighborhood institution serving soulful wood-fired organic California cooking and craft cocktails late into the night."
+    "description": "High-energy Alamo Square neighborhood institution serving soulful wood-fired organic California cooking and craft cocktails late into the night.",
+    "booking_policy": "Reservations open 30 days in advance; communal table and bar reserved nightly for walk-in guests; 24-hour cancellation notice.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "nepenthe-big-sur",
     "name": "Nepenthe",
     "city": "Big Sur",
     "region": "Big Sur",
+    "neighborhood": "Highway 1 South",
+    "lat": 36.2216,
+    "lng": -121.7595,
     "cuisine": "Coastal California Grill",
     "price_tier": "$$",
+    "rating": 4.6,
     "vibes": [
       "romantic",
       "coastal",
@@ -106,15 +155,27 @@
       "Big Sur Roast Chicken with Sage Stuffing",
       "Central Coast Artisanal Cheese Board"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "gluten_free",
+      "dairy_free"
+    ],
     "hours": "Daily 11:30 AM - 10:00 PM",
-    "description": "Iconic 1949 redwood cliffside pavilion perched 800 feet above the Pacific Ocean with sweeping Big Sur views, open-air terrace seating, and a glowing circular fire pit."
+    "description": "Iconic 1949 redwood cliffside pavilion perched 800 feet above the Pacific Ocean with sweeping Big Sur views, open-air terrace seating, and a glowing circular fire pit.",
+    "booking_policy": "Walk-in seating first-come, first-served for parties under 6; reservations offered for groups of 6 or more with 48 hours notice.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "aubergine-carmel",
     "name": "Aubergine",
     "city": "Carmel-by-the-Sea",
     "region": "Carmel",
+    "neighborhood": "Golden Rectangle",
+    "lat": 36.5542,
+    "lng": -121.9241,
     "cuisine": "Coastal California Tasting Menu",
     "price_tier": "$$$$",
+    "rating": 4.9,
     "vibes": [
       "romantic",
       "coastal",
@@ -128,15 +189,26 @@
       "Dry-Aged Duck with Coastal Blackberry",
       "Hokkaido Uni Custard with Caviar"
     ],
+    "dietary_options": [
+      "pescatarian",
+      "gluten_free"
+    ],
     "hours": "Wed-Sun 5:00 PM - 9:00 PM",
-    "description": "Intimate twelve-table Michelin-starred jewel box inside L'Auberge Carmel celebrating hyper-local Monterey Bay seafood and a 2,500-bottle cellar."
+    "description": "Intimate twelve-table Michelin-starred jewel box inside L'Auberge Carmel celebrating hyper-local Monterey Bay seafood and a 2,500-bottle cellar.",
+    "booking_policy": "Credit card guarantee required; 72-hour cancellation policy; dietary accommodations require 48 hours advance notice.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "bestia-la",
     "name": "Bestia",
     "city": "Los Angeles",
     "region": "Los Angeles",
+    "neighborhood": "Downtown Arts District",
+    "lat": 34.034,
+    "lng": -118.2292,
     "cuisine": "Modern Regional Italian",
     "price_tier": "$$$",
+    "rating": 4.8,
     "vibes": [
       "industrial",
       "lively",
@@ -150,15 +222,25 @@
       "Cavatelli alla Norcina",
       "Alla 'Nduja Wood-Fired Pizza"
     ],
+    "dietary_options": [
+      "vegetarian"
+    ],
     "hours": "Daily 5:00 PM - 11:00 PM",
-    "description": "Pulsing Downtown LA Arts District warehouse restaurant celebrated for house-cured charcuterie, handmade pasta, and blistered sourdough pizzas."
+    "description": "Pulsing Downtown LA Arts District warehouse restaurant celebrated for house-cured charcuterie, handmade pasta, and blistered sourdough pizzas.",
+    "booking_policy": "Reservations open 30 days in advance; 24-hour cancellation window with $25 per person late fee; bar seats walk-ins.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "n-naka-la",
     "name": "n/naka",
     "city": "Los Angeles",
     "region": "Los Angeles",
+    "neighborhood": "Palms",
+    "lat": 34.0253,
+    "lng": -118.4125,
     "cuisine": "Modern Japanese Kaiseki",
     "price_tier": "$$$$",
+    "rating": 4.9,
     "vibes": [
       "serene",
       "intimate",
@@ -172,15 +254,27 @@
       "Seasonal California-Japanese Zukuri Sashimi",
       "A5 Miyazaki Wagyu with Smoked Soy"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "pescatarian",
+      "gluten_free"
+    ],
     "hours": "Wed-Sat 5:00 PM - 9:30 PM",
-    "description": "Chef Niki Nakayama's tranquil Palms dining room presenting a poetic thirteen-course modern kaiseki progression rooted in California seasons."
+    "description": "Chef Niki Nakayama's tranquil Palms dining room presenting a poetic thirteen-course modern kaiseki progression rooted in California seasons.",
+    "booking_policy": "Reservations release every Sunday at 10:00 AM PT; prepaid tasting menu; vegetarian kaiseki option available upon booking.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "gjelina-venice",
     "name": "Gjelina",
     "city": "Venice",
     "region": "Los Angeles",
+    "neighborhood": "Abbot Kinney",
+    "lat": 33.9904,
+    "lng": -118.4651,
     "cuisine": "Wood-Fired California",
     "price_tier": "$$$",
+    "rating": 4.7,
     "vibes": [
       "coastal",
       "bohemian",
@@ -194,15 +288,28 @@
       "Wood-Roasted Mushroom Toast with Goat Cheese",
       "Charred Broccolini with Chili and Vinegar"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "vegan",
+      "gluten_free",
+      "dairy_free"
+    ],
     "hours": "Daily 8:00 AM - 11:00 PM",
-    "description": "Abbot Kinney favorite pairing laid-back Venice Beach patio charm with fiercely seasonal vegetable-forward plates and blistered wood-oven pizzas."
+    "description": "Abbot Kinney favorite pairing laid-back Venice Beach patio charm with fiercely seasonal vegetable-forward plates and blistered wood-oven pizzas.",
+    "booking_policy": "Reservations release 30 days ahead; 15-minute grace period; full party must be present to be seated.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "the-lark-santa-barbara",
     "name": "The Lark",
     "city": "Santa Barbara",
     "region": "Santa Barbara",
+    "neighborhood": "Funk Zone",
+    "lat": 34.4143,
+    "lng": -119.6902,
     "cuisine": "Coastal New American",
     "price_tier": "$$$",
+    "rating": 4.8,
     "vibes": [
       "coastal",
       "lively",
@@ -216,15 +323,27 @@
       "Santa Barbara Sea Urchin Carbonara",
       "Wood-Fired Pacific Halibut with Meyer Lemon"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "gluten_free",
+      "pescatarian"
+    ],
     "hours": "Daily 5:00 PM - 10:00 PM",
-    "description": "Restored 1920s fish market in Santa Barbara's Funk Zone delivering vibrant shared plates, local Central Coast wines, and fire-pit patio warmth."
+    "description": "Restored 1920s fish market in Santa Barbara's Funk Zone delivering vibrant shared plates, local Central Coast wines, and fire-pit patio warmth.",
+    "booking_policy": "Online bookings up to 8 guests; patio hearth tables requested on arrival; 24-hour cancellation policy.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "addison-san-diego",
     "name": "Addison",
     "city": "San Diego",
     "region": "San Diego",
+    "neighborhood": "Carmel Valley",
+    "lat": 32.941,
+    "lng": -117.1976,
     "cuisine": "Contemporary California Gastronomy",
     "price_tier": "$$$$",
+    "rating": 4.9,
     "vibes": [
       "grand",
       "polished",
@@ -238,15 +357,26 @@
       "Caviar Tart with Smoked Egg Yolk",
       "Roasted Quail with Black Truffle Jus"
     ],
+    "dietary_options": [
+      "pescatarian",
+      "gluten_free"
+    ],
     "hours": "Wed-Sun 5:00 PM - 9:00 PM",
-    "description": "Southern California's three-Michelin-star sanctuary of poised limestone architecture, glowing hearths, and refined California gastronomy."
+    "description": "Southern California's three-Michelin-star sanctuary of poised limestone architecture, glowing hearths, and refined California gastronomy.",
+    "booking_policy": "Prepaid reservations release 60 days ahead; formal/resort elegant dress code; 72-hour cancellation window.",
+    "data_provenance": "catalog"
   },
   {
+    "id": "the-kitchen-sacramento",
     "name": "The Kitchen",
     "city": "Sacramento",
     "region": "Sacramento",
+    "neighborhood": "Arden-Arcade",
+    "lat": 38.5952,
+    "lng": -121.4133,
     "cuisine": "Interactive California Tasting Menu",
     "price_tier": "$$$$",
+    "rating": 4.9,
     "vibes": [
       "theatrical",
       "interactive",
@@ -260,7 +390,14 @@
       "Seared Hokkaido Scallop with Delta Asparagus",
       "Live-Plated Artisan Cheese and Pastry Finale"
     ],
+    "dietary_options": [
+      "vegetarian",
+      "pescatarian",
+      "gluten_free"
+    ],
     "hours": "Wed-Sun 6:30 PM Single Seating",
-    "description": "Michelin-starred Sacramento dinner-party theater where guests mingle around the open culinary stage for interactive storytelling and vibrant local courses."
+    "description": "Michelin-starred Sacramento dinner-party theater where guests mingle around the open culinary stage for interactive storytelling and vibrant local courses.",
+    "booking_policy": "Single nightly 6:30 PM seating; prepaid tickets release on the first of each month; dietary requests noted 72 hours prior.",
+    "data_provenance": "catalog"
   }
 ]

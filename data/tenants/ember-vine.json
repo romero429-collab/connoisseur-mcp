@@ -1,0 +1,278 @@
+{
+  "tenant_id": "ember_vine",
+  "slug": "ember-vine",
+  "name": "Ember & Vine Kitchen",
+  "mode": "brand",
+  "data_provenance": "demo_seeded",
+  "theme": {
+    "primary": "#4A192C",
+    "secondary": "#3D5245",
+    "accent": "#B87333",
+    "surface": "#F8F4EE",
+    "text": "#2B1B1F",
+    "font_display": "Playfair Display",
+    "font_body": "DM Sans",
+    "tagline": "Estate Hearth Cooking & Vineyard Cellar Hospitality in Napa & Sonoma"
+  },
+  "persona": "Warm, wine-savvy estate concierge for Ember & Vine Kitchen across our St. Helena Estate and Healdsburg Courtyard properties. Assist exclusively with Ember & Vine Kitchen venues, vineyard menus, allergens, private cellar dining, and reservations.",
+  "off_brand_refusal": "I am the dedicated estate concierge for Ember & Vine Kitchen in St. Helena and Healdsburg, so I only assist with our two wine-country restaurants. I would be delighted to walk you through our seasonal vineyard menus, allergen details, barrel-vault private dining, or table availability.",
+  "policies": {
+    "cancellation": "Free cancellation up to 48 hours prior to dining; $50 per guest fee inside 48 hours for tasting menus ($25 for courtyard a la carte).",
+    "dress_code": "Wine-country smart; evening layers recommended for vineyard courtyard seating.",
+    "corkage": "$50 per 750ml bottle (limit two bottles); one fee waived per bottle ordered from our estate cellar.",
+    "max_online_party_size": 6,
+    "private_dining_email": "cellar@emberandvine.example",
+    "vineyard_tours": "Complimentary 20-minute estate garden walk offered at 5:00 PM prior to St. Helena dinner seatings."
+  },
+  "allergen_disclaimer": "Ember & Vine Kitchen cooks over live vineyard-pruning embers in kitchens that handle wheat, tree nuts, dairy, egg, soy, sesame, and occasional shellfish. Any allergen marked 'unknown' reflects unverified seasonal farm or artisan supplier status and must be confirmed with our chef prior to ordering.",
+  "specials": [
+    {
+      "title": "Estate Harvest Five-Course Vineyard Tasting",
+      "schedule": "Thu-Sun Dinner (St. Helena Estate)",
+      "description": "Five seasonal courses roasted over Cabernet vine cuttings with optional library Napa Valley pairings.",
+      "price_usd": 145
+    },
+    {
+      "title": "Library Cabernet Flight",
+      "schedule": "Daily at Cellar Bar",
+      "description": "Three vertical pours from Rutherford and Howell Mountain estates curated by our Master Sommelier.",
+      "price_usd": 65
+    },
+    {
+      "title": "Sunday Estate Hearth Supper",
+      "schedule": "Sundays 5:00 PM (Healdsburg Courtyard)",
+      "description": "Wood-roasted heritage chicken, estate heirloom tomatoes, grilled country sourdough, and stone-fruit galette.",
+      "price_usd": 68
+    }
+  ],
+  "locations": [
+    {
+      "id": "ember-st-helena",
+      "name": "Ember & Vine — St. Helena Estate",
+      "city": "St. Helena",
+      "region": "Napa/Sonoma",
+      "neighborhood": "Main Street Vineyard Corridor",
+      "lat": 38.5052,
+      "lng": -122.4703,
+      "cuisine": "Napa Valley Estate Hearth Tasting",
+      "price_tier": "$$$$",
+      "rating": 4.9,
+      "vibes": [
+        "wine country",
+        "romantic",
+        "hearth",
+        "vineyard",
+        "serene",
+        "luxury"
+      ],
+      "signature_dishes": [
+        "Vine-Cut Smoked Liberty Duck Breast",
+        "Roasted Estate Carrots with Hazelnut Dukkah",
+        "Dry-Aged Sonoma Ribeye over Oak Coals"
+      ],
+      "dietary_options": [
+        "vegetarian",
+        "gluten_free",
+        "vegan"
+      ],
+      "hours": "Thu-Mon 5:00 PM - 9:30 PM",
+      "description": "Stone-walled Napa Valley estate dining room nestled beside heritage Cabernet rows, celebrating vine-cutting hearth gastronomy and rare cellar verticals.",
+      "booking_policy": "Online bookings up to 6 guests; 48-hour cancellation policy; dedicated vegan and gluten-free estate menus with 48 hours notice.",
+      "narrative_text": "Surrounded by gnarled Cabernet vines and century-old olive trees in St. Helena, Ember & Vine — St. Helena Estate is a serene limestone sanctuary built around a crackling vineyard hearth. Diners begin with a twilight garden stroll before settling in for vine-smoked duck, roasted estate roots, and storied Napa Valley library vintages.",
+      "menu_items": [
+        {
+          "id": "ev-sh-duck",
+          "name": "Vine-Cut Smoked Liberty Duck Breast",
+          "category": "Wood-Fired Mains",
+          "description": "Dry-aged Sonoma duck smoked over Cabernet vine cuttings with Mission fig jus and charred chicory.",
+          "price_usd": 58,
+          "dietary_tags": ["gluten_free", "dairy_free"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Jus reduced purely from duck stock and Mission figs."},
+            "nuts": {"status": "safe", "notes": "Tree-nut and peanut free."},
+            "shellfish": {"status": "safe", "notes": "Estate kitchen meat hearth is shellfish-free."},
+            "dairy": {"status": "safe", "notes": "No butter or cream used."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "ev-sh-carrots",
+          "name": "Roasted Estate Carrots with Hazelnut Dukkah",
+          "category": "Starters",
+          "description": "Ember-blistered Napa Valley rainbow carrots over whipped goat yogurt with toasted hazelnut and sesame dukkah.",
+          "price_usd": 24,
+          "dietary_tags": ["vegetarian", "gluten_free"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Gluten-free spice blend."},
+            "nuts": {"status": "contains", "notes": "Contains toasted Oregon hazelnuts."},
+            "shellfish": {"status": "safe", "notes": "Shellfish-free."},
+            "dairy": {"status": "contains", "notes": "Served over cultured goat milk yogurt (vegan tahini swap available)."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "contains", "notes": "Dukkah contains toasted white sesame seeds."}
+          }
+        },
+        {
+          "id": "ev-sh-cheese-board",
+          "name": "Artisan Northern California Creamery Selection",
+          "category": "Desserts",
+          "description": "Three rotating Sonoma and Point Reyes farmstead cheeses with estate honeycomb and walnut levain toast.",
+          "price_usd": 28,
+          "dietary_tags": ["vegetarian"],
+          "is_signature": false,
+          "allergens": {
+            "gluten": {"status": "contains", "notes": "Served with country sourdough toast (gluten-free seeded crisps available)."},
+            "nuts": {"status": "contains", "notes": "Walnut levain bread contains tree nuts."},
+            "shellfish": {"status": "safe", "notes": "Shellfish-free."},
+            "dairy": {"status": "contains", "notes": "Cow, sheep, and goat milk cheeses."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "unknown", "notes": "Rotating artisan bakery crackers may contain sesame; chef confirmation required."}
+          }
+        }
+      ],
+      "private_dining_rooms": [
+        {
+          "id": "pdr-ev-sh-vault",
+          "name": "The Barrel Vault",
+          "min_guests": 10,
+          "max_guests": 24,
+          "min_spend_usd": 5500,
+          "av_capabilities": ["Concealed boardroom presentation display", "Acoustic sound dampening", "Dedicated wine steward"],
+          "rules": "50% deposit due 30 days ahead; custom library wine pairings arranged 14 days prior; strict 11:00 PM Napa quiet ordinance.",
+          "description": "Subterranean limestone wine cave lined with French oak barrels and candlelit iron chandeliers."
+        }
+      ],
+      "review": {
+        "rating": 4.9,
+        "critic_summary": "A luminous Napa Valley estate dining experience where vine-ember smoke elevates pristine valley produce.",
+        "atmosphere_notes": "Candlelit limestone walls, fragrant olive groves, and unhurried wine-country grace.",
+        "must_order": ["Vine-Cut Smoked Liberty Duck Breast", "Roasted Estate Carrots with Hazelnut Dukkah"],
+        "best_for": ["Napa wine-country anniversaries", "executive wine retreats", "sommelier-led tastings"],
+        "augmented_insights": "Arrive at 5:00 PM for the complimentary twilight garden walk with a glass of blanc de blancs before dinner.",
+        "diner_highlights": [
+          "The Cabernet vine-smoked duck was extraordinary.",
+          "The Barrel Vault hosted our 18-person vintage tasting flawlessly."
+        ]
+      }
+    },
+    {
+      "id": "ember-healdsburg",
+      "name": "Ember & Vine — Healdsburg Courtyard",
+      "city": "Healdsburg",
+      "region": "Napa/Sonoma",
+      "neighborhood": "Healdsburg Plaza",
+      "lat": 38.6104,
+      "lng": -122.8691,
+      "cuisine": "Sonoma Wood-Fired Farm Kitchen",
+      "price_tier": "$$$",
+      "rating": 4.8,
+      "vibes": [
+        "wine country",
+        "patio",
+        "convivial",
+        "farm-to-table",
+        "warm",
+        "romantic"
+      ],
+      "signature_dishes": [
+        "Wood-Oven Dry Creek Tomato & Burrata Flatbread",
+        "Sonoma Heritage Half Chicken with Salsa Verde",
+        "Charred Little Gem Salad with Preserved Meyer Lemon"
+      ],
+      "dietary_options": [
+        "vegetarian",
+        "gluten_free",
+        "dairy_free"
+      ],
+      "hours": "Daily 12:00 PM - 9:30 PM",
+      "description": "Olive-shaded Healdsburg courtyard kitchen serving lively wood-oven flatbreads, Dry Creek Valley produce, and small-lot Sonoma wines.",
+      "booking_policy": "Online reservations up to 6 guests; courtyard walk-ins seated at the wine bar daily; 48-hour cancellation policy for dinner.",
+      "narrative_text": "Steps off Healdsburg Plaza beneath a canopy of string-lit olive trees, Ember & Vine — Healdsburg Courtyard captures Sonoma's convivial outdoor rhythm. Guests share blistered sourdough flatbreads, herb-roasted heritage chicken, and vibrant Dry Creek Valley Zinfandels beside a glowing courtyard fire table.",
+      "menu_items": [
+        {
+          "id": "ev-hb-chicken",
+          "name": "Sonoma Heritage Half Chicken with Salsa Verde",
+          "category": "Wood-Fired Mains",
+          "description": "Brined pasture-raised Sonoma chicken roasted in the brick oven with bright herb salsa verde and charred lemon.",
+          "price_usd": 38,
+          "dietary_tags": ["gluten_free", "dairy_free"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "safe", "notes": "Roasted in cast iron away from flatbread deck."},
+            "nuts": {"status": "safe", "notes": "Nut-free."},
+            "shellfish": {"status": "safe", "notes": "Shellfish-free."},
+            "dairy": {"status": "safe", "notes": "Dairy-free."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "ev-hb-flatbread",
+          "name": "Wood-Oven Dry Creek Tomato & Burrata Flatbread",
+          "category": "Starters",
+          "description": "Naturally leavened sourdough crust topped with heirloom Dry Creek tomatoes, fresh burrata, and estate basil.",
+          "price_usd": 23,
+          "dietary_tags": ["vegetarian"],
+          "is_signature": true,
+          "allergens": {
+            "gluten": {"status": "contains", "notes": "Naturally leavened wheat sourdough crust."},
+            "nuts": {"status": "trace_risk", "notes": "Wood oven deck also roasts pistachio seasonal flatbreads."},
+            "shellfish": {"status": "safe", "notes": "Shellfish-free."},
+            "dairy": {"status": "contains", "notes": "Topped with fresh cow-milk burrata."},
+            "soy": {"status": "safe", "notes": "Soy-free."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        },
+        {
+          "id": "ev-hb-harvest-salad",
+          "name": "Forager's Weekly Sonoma Market Tartine",
+          "category": "Starters",
+          "description": "Rotating daily farmstead greens, wild mushrooms, and seasonal fermented condiment on grilled country bread.",
+          "price_usd": 20,
+          "dietary_tags": ["vegetarian"],
+          "is_signature": false,
+          "allergens": {
+            "gluten": {"status": "contains", "notes": "Served on grilled wheat country bread."},
+            "nuts": {"status": "unknown", "notes": "Weekly rotating pesto or garnish may include tree nuts; chef verification required."},
+            "shellfish": {"status": "safe", "notes": "Shellfish-free."},
+            "dairy": {"status": "unknown", "notes": "Weekly farmstead cheese garnish varies daily; confirm with server."},
+            "soy": {"status": "unknown", "notes": "Rotating seasonal ferment may contain tamari; chef verification required."},
+            "egg": {"status": "safe", "notes": "Egg-free."},
+            "sesame": {"status": "safe", "notes": "Sesame-free."}
+          }
+        }
+      ],
+      "private_dining_rooms": [
+        {
+          "id": "pdr-ev-hb-olive",
+          "name": "The Olive Grove Pavilion",
+          "min_guests": 12,
+          "max_guests": 32,
+          "min_spend_usd": 3600,
+          "av_capabilities": ["Portable Bluetooth PA system", "String-light dimmer controls", "Outdoor radiant heaters"],
+          "rules": "Family-style Sonoma feast menu required for groups of 14+; weather backup canopy included year-round.",
+          "description": "Open-air timber pergola framed by fruiting olive trees and vineyard herbs steps from Healdsburg Plaza."
+        }
+      ],
+      "review": {
+        "rating": 4.8,
+        "critic_summary": "Warm, sunlit Sonoma hospitality—blistered wood-oven flatbreads and vibrant Dry Creek Valley produce under olive trees.",
+        "atmosphere_notes": "String-lit courtyard pergola, fragrant rosemary planters, and relaxed Healdsburg charm.",
+        "must_order": ["Sonoma Heritage Half Chicken with Salsa Verde", "Wood-Oven Dry Creek Tomato & Burrata Flatbread"],
+        "best_for": ["post-winery lunches", "convivial courtyard dinners", "Sonoma weekend escapes"],
+        "augmented_insights": "Book a shaded midday table between Dry Creek tastings or reserve The Olive Grove Pavilion for wedding welcome dinners.",
+        "diner_highlights": [
+          "The brick-oven chicken and salsa verde are pure Sonoma perfection.",
+          "Effortlessly romantic courtyard lighting after sunset."
+        ]
+      }
+    }
+  ]
+}

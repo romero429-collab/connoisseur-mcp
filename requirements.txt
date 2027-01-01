@@ -1,21 +1,23 @@
-# Connoisseur AI — Restaurant Concierge & MCP Platform
-# Runtime & Testing Dependencies (Python >= 3.11)
+# Connoisseur AI V2 — Slim Production Runtime & Test Dependencies (Python >= 3.11)
+# Heavy optional UI/enterprise providers (Gradio, IBM watsonx.ai) live in requirements-optional.txt.
 
-# Model Context Protocol (Server, Client & FastMCP)
+# Production FastAPI Web App & ASGI Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Model Context Protocol (Server, Client & FastMCP 2.0 Streamable HTTP)
 fastmcp>=2.0.0
 mcp>=1.6.0
 
-# Multi-Provider LLM Router & Agent Orchestration
-anthropic>=0.49.0
+# Hybrid Vector Search & Domain Models
+numpy>=1.26.0
+pydantic>=2.9.0
+
+# Multi-Provider LLM Router & Environment Config
 httpx>=0.27.0
-langchain-core>=0.3.40
-langchain-ibm>=0.3.8
-ibm-watsonx-ai
+anthropic>=0.49.0
 python-dotenv>=1.0.1
 
-# Web Concierge UI
-gradio>=5.12.0
-
-# Automated Test Suite
+# Automated Verification & Eval Suite
 pytest>=8.0.0
 pytest-asyncio>=0.25.0

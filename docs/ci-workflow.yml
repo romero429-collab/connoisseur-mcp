@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    name: Syntax, Smoke Test & Pytest (Python 3.12)
+    name: Syntax, Smoke Test, Pytest & 5-Suite Evals (Python 3.12)
     runs-on: ubuntu-latest
 
     steps:
@@ -28,10 +28,18 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt -r requirements-optional.txt
 
       - name: Compile check
-        run: python -m py_compile data_loader.py server.py client.py app.py scripts/smoke_test.py
+        run: >
+          python -m py_compile
+          api.py mcp_surface.py server.py client.py data_loader.py app.py
+          store/models.py store/base.py store/embeddings.py store/sqlite_store.py
+          engine/cache.py engine/guardrails.py engine/router.py
+          scripts/build_index.py scripts/smoke_test.py evals/run_evals.py
+
+      - name: Build and verify SQLite hybrid index
+        run: python scripts/build_index.py --verify
 
       - name: Run live MCP stdio smoke test
         run: python scripts/smoke_test.py --compact
@@ -40,3 +48,8 @@ jobs:
         env:
           LLM_PROVIDER: demo
         run: pytest -v tests/
+
+      - name: Run 5-suite enterprise eval gates
+        env:
+          LLM_PROVIDER: demo
+        run: python evals/run_evals.py --target local

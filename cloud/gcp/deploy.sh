@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Turnkey Google Cloud Run deployment for Connoisseur AI (zero local Docker required).
+# Turnkey Google Cloud Run deployment for Connoisseur AI V2 (zero local Docker required).
 # Works directly from Google Cloud Shell, Linux, or macOS.
 
 set -euo pipefail
@@ -9,7 +9,9 @@ REGION="${REGION:-us-central1}"
 AR_REPO="${AR_REPO:-connoisseur-mcp}"
 IMAGE_NAME="${IMAGE_NAME:-connoisseur-ai}"
 SERVICE_NAME="${SERVICE_NAME:-connoisseur-ai}"
-LLM_PROVIDER="${LLM_PROVIDER:-auto}"
+LLM_PROVIDER="${LLM_PROVIDER:-demo}"
+DEPLOYMENT_MODE="${DEPLOYMENT_MODE:-discovery}"
+BRAND_TENANT_ID="${BRAND_TENANT_ID:-}"
 ALLOW_UNAUTHENTICATED="${ALLOW_UNAUTHENTICATED:-true}"
 SECRET_BINDINGS="${SECRET_BINDINGS:-}"
 
@@ -25,6 +27,7 @@ IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:lates
 
 echo "==> Target GCP Project : ${PROJECT_ID}"
 echo "==> Region / Service   : ${REGION} / ${SERVICE_NAME}"
+echo "==> Mode / Provider    : ${DEPLOYMENT_MODE} / ${LLM_PROVIDER}"
 echo "==> Container Image    : ${IMAGE_URI}"
 echo ""
 
@@ -41,7 +44,7 @@ if ! gcloud artifacts repositories describe "${AR_REPO}" --location "${REGION}" 
   gcloud artifacts repositories create "${AR_REPO}" \
     --repository-format docker \
     --location "${REGION}" \
-    --description "Connoisseur AI container images" \
+    --description "Connoisseur AI V2 container images" \
     --project "${PROJECT_ID}"
 fi
 
@@ -54,6 +57,11 @@ gcloud builds submit \
   .
 popd >/dev/null
 
+ENV_VARS="LLM_PROVIDER=${LLM_PROVIDER},DEPLOYMENT_MODE=${DEPLOYMENT_MODE},CONNOISSEUR_DB_PATH=/tmp/connoisseur.db,HOST=0.0.0.0,GRADIO_SERVER_NAME=0.0.0.0"
+if [ -n "${BRAND_TENANT_ID}" ]; then
+  ENV_VARS="${ENV_VARS},BRAND_TENANT_ID=${BRAND_TENANT_ID}"
+fi
+
 echo "==> Deploying '${SERVICE_NAME}' to Google Cloud Run..."
 DEPLOY_ARGS=(
   run deploy "${SERVICE_NAME}"
@@ -65,10 +73,10 @@ DEPLOY_ARGS=(
   --cpu 1
   --memory 1Gi
   --min-instances 0
-  --max-instances 5
+  --max-instances 2
   --concurrency 20
   --timeout 300
-  --set-env-vars "LLM_PROVIDER=${LLM_PROVIDER},GRADIO_SERVER_NAME=0.0.0.0"
+  --set-env-vars "${ENV_VARS}"
 )
 
 if [ "${ALLOW_UNAUTHENTICATED}" = "true" ]; then
@@ -90,13 +98,14 @@ SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" \
 
 echo ""
 echo "================================================================="
-echo " Connoisseur AI deployed successfully!"
+echo " Connoisseur AI V2 deployed successfully!"
 echo " Image : ${IMAGE_URI}"
 echo " URL   : ${SERVICE_URL}"
 echo "================================================================="
 
 if [ "${ALLOW_UNAUTHENTICATED}" = "true" ] && [ -n "${SERVICE_URL}" ]; then
-  echo "==> Verifying live endpoint health..."
-  HTTP_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}")"
-  echo "[PASS] Live Cloud Run probe returned HTTP ${HTTP_CODE}: ${SERVICE_URL}"
+  echo "==> Verifying live /healthz and / endpoints..."
+  HEALTH_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}/healthz")"
+  ROOT_CODE="$(curl -sSf -o /dev/null -w "%{http_code}" "${SERVICE_URL}/")"
+  echo "[PASS] /healthz HTTP ${HEALTH_CODE} | / HTTP ${ROOT_CODE} | URL=${SERVICE_URL}"
 fi
